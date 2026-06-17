@@ -53,10 +53,9 @@ Use these strings consistently. Place shared strings in `src/constants/ui-zh.ts`
 
 | Key | Text |
 |-----|------|
-| `note.delete` | 删除便签 |
-| `note.delete.confirm` | 确定删除这条便签吗？此操作无法撤销。 |
-| `note.delete.confirm.ok` | 删除 |
-| `note.delete.confirm.cancel` | 取消 |
+| `note.closeConfirm` | 关闭并删除这条便签吗？此操作无法撤销。 |
+| `note.closeConfirmOk` | 关闭并删除 |
+| `note.closeConfirmCancel` | 取消 |
 
 ### Errors
 

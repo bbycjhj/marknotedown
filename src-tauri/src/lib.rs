@@ -1,9 +1,11 @@
+mod app_state;
 mod commands;
 mod models;
 mod storage;
 mod tray;
 mod windows;
 
+use app_state::AppState;
 use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -11,6 +13,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
+            app.manage(AppState::new());
             let _ = storage::settings::load(app.handle());
             tray::setup_tray(app.handle())?;
 
@@ -36,6 +39,7 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
+            commands::app::is_app_exiting,
             commands::notes::list_notes,
             commands::notes::read_note,
             commands::notes::save_note,
@@ -49,9 +53,11 @@ pub fn run() {
         ])
         .build(tauri::generate_context!())
         .expect("error while running tauri application")
-        .run(|_app_handle, event| {
+        .run(|app_handle, event| {
             if let tauri::RunEvent::ExitRequested { api, code, .. } = event {
-                if code.is_none() {
+                if code.is_some() {
+                    app_state::set_app_exiting(app_handle);
+                } else {
                     api.prevent_exit();
                 }
             }

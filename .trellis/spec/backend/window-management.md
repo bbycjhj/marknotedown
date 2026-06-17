@@ -112,8 +112,11 @@ Register window event listeners in Rust or frontend for `Moved`, `Resized` → d
 ### Close note window
 
 1. Flush pending save
-2. Update "was open" flag in session state
-3. Destroy window — **does not delete note file** unless user explicitly deletes
+2. If note content is **non-empty** (after trim): confirm with user
+3. On confirm (or empty note): **`delete_note`** — remove `{uuid}.md` and window-state entry, destroy window
+4. On cancel: window stays open, file unchanged
+
+**App quit** (tray「退出」): set `app_exiting` flag → windows close with flush only — **do not** confirm or delete files; restore on next launch.
 
 ### Quit app
 
@@ -127,15 +130,15 @@ Register window event listeners in Rust or frontend for `Moved`, `Resized` → d
 | Aspect | Decision |
 |--------|----------|
 | Structure | **Flat** — all notes are peers; no folders, tags, or categories |
-| Discovery | Only **currently open windows**; closing a window hides the note until a future「便签管理器」 |
+| Discovery | Only **currently open windows**; closing a window **deletes** the note file |
 | Tray menu (MVP) | **新建便签** + **设置…** + **退出** — no list of all/closed notes |
-| Delete | Explicit user action in window UI; removes file from `{app_data}/notes/` |
+| Delete | Same as close — user closes window (× or Cmd+W); non-empty notes require confirm |
 
 ### Implications
 
 - `list_notes` Rust command still useful for **future** manager and for dev/debug; MVP UI may not expose full list
-- MVP user flow: create → edit in window → close window → note exists on disk but **no UI to reopen** (document as known MVP limitation)
-- Post-MVP task: tray submenu or manager window to `open_note_window(id)` for any stored note
+- MVP user flow: create → edit in window → close window → note file **deleted** (empty notes close silently)
+- Post-MVP task: tray submenu or manager window if notes should persist after close
 
 ---
 

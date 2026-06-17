@@ -18,10 +18,9 @@ export const UI_ZH = {
     aria: '便签内容',
   },
   note: {
-    delete: '删除便签',
-    deleteConfirm: '确定删除这条便签吗？此操作无法撤销。',
-    deleteOk: '删除',
-    deleteCancel: '取消',
+    closeConfirm: '关闭并删除这条便签吗？此操作无法撤销。',
+    closeConfirmOk: '关闭并删除',
+    closeConfirmCancel: '取消',
   },
   error: {
     loadNote: '无法加载便签',

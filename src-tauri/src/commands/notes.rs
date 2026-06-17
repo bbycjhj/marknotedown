@@ -1,4 +1,4 @@
-use tauri::{AppHandle, Manager};
+use tauri::AppHandle;
 
 use crate::models::note::{Note, NoteError, NoteMeta};
 use crate::storage::notes as note_storage;
@@ -26,13 +26,8 @@ pub async fn create_note(app: AppHandle) -> Result<Note, NoteError> {
 }
 
 #[tauri::command]
-pub async fn delete_note(app: AppHandle, note_id: String) -> Result<(), NoteError> {
+pub fn delete_note(app: AppHandle, note_id: String) -> Result<(), NoteError> {
     note_storage::delete(&app, &note_id)?;
     crate::storage::window_state::remove_note(&app, &note_id).ok();
-    if let Some(window) = app.get_webview_window(&note_id) {
-        window.close().map_err(|e| NoteError::Io {
-            message: e.to_string(),
-        })?;
-    }
     Ok(())
 }

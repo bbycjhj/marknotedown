@@ -4,6 +4,7 @@ use tauri::{
     AppHandle,
 };
 
+use crate::app_state;
 use crate::windows::{create_note_from_tray, open_settings_window};
 
 pub fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
@@ -30,6 +31,7 @@ pub fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
                         }
                     }
                     "quit" => {
+                        app_state::set_app_exiting(&app);
                         app.exit(0);
                     }
                     _ => {}

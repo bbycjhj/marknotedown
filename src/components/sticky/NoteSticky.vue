@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, watch } from 'vue'
+import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import StickyTitleBar from '@/components/sticky/StickyTitleBar.vue'
 import LiveMarkdownEditor from '@/components/sticky/LiveMarkdownEditor.vue'
@@ -8,7 +8,7 @@ import { useNoteTitle } from '@/composables/useNoteTitle'
 import { useWindowPin } from '@/composables/useWindowPin'
 import { useWindowGeometry } from '@/composables/useWindowGeometry'
 import { deleteNote } from '@/lib/tauri/notes'
-import { noteWindowClosed } from '@/lib/tauri/windows'
+import { isAppExiting } from '@/lib/tauri/windows'
 import { debounce } from '@/lib/debounce'
 import { UI_ZH } from '@/constants/ui-zh'
 
@@ -32,41 +32,90 @@ const debouncedSetTitle = debounce(async (t: string) => {
 
 watch(title, (t) => debouncedSetTitle(t), { immediate: true })
 
+const showCloseConfirm = ref(false)
+
 let closing = false
 let unlistenClose: (() => void) | null = null
+let confirmResolver: ((confirmed: boolean) => void) | null = null
 
-async function handleClose() {
+function isEmptyNote(): boolean {
+  return content.value.trim().length === 0
+}
+
+function askCloseConfirm(): Promise<boolean> {
+  if (isEmptyNote()) return Promise.resolve(true)
+  showCloseConfirm.value = true
+  return new Promise((resolve) => {
+    confirmResolver = resolve
+  })
+}
+
+function resolveCloseConfirm(confirmed: boolean) {
+  showCloseConfirm.value = false
+  confirmResolver?.(confirmed)
+  confirmResolver = null
+}
+
+async function finishClose(deleteFile: boolean) {
   if (closing) return
   closing = true
   try {
     await flushSave()
-    await noteWindowClosed(props.noteId)
     unlistenClose?.()
     unlistenClose = null
+    if (deleteFile) {
+      try {
+        await deleteNote(props.noteId)
+      } catch {
+        // still close the window even if delete fails
+      }
+    }
     await getCurrentWindow().destroy()
   } catch {
     closing = false
   }
 }
 
+async function requestClose(deleteFile: boolean) {
+  if (closing || showCloseConfirm.value) return
+  if (deleteFile) {
+    const confirmed = await askCloseConfirm()
+    if (!confirmed) return
+  }
+  await finishClose(deleteFile)
+}
+
+function onCloseShortcut(event: KeyboardEvent) {
+  const key = event.key.toLowerCase()
+  if (key !== 'w' || !(event.metaKey || event.ctrlKey)) return
+  event.preventDefault()
+  event.stopPropagation()
+  void requestClose(true)
+}
+
 onMounted(async () => {
   await load()
+  window.addEventListener('keydown', onCloseShortcut, { capture: true })
   unlistenClose = await getCurrentWindow().onCloseRequested(async (event) => {
+    if (closing) return
     event.preventDefault()
-    await handleClose()
+
+    let exiting = false
+    try {
+      exiting = await isAppExiting()
+    } catch {
+      exiting = false
+    }
+
+    await requestClose(!exiting)
   })
 })
 
 onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onCloseShortcut, { capture: true })
   unlistenClose?.()
+  resolveCloseConfirm(false)
 })
-
-async function confirmDelete() {
-  const ok = window.confirm(UI_ZH.note.deleteConfirm)
-  if (!ok) return
-  await flushSave()
-  await deleteNote(props.noteId)
-}
 </script>
 
 <template>
@@ -75,16 +124,31 @@ async function confirmDelete() {
       :title="title"
       :pinned="pinned"
       @toggle-pin="togglePin"
-      @close="handleClose"
+      @close="requestClose(true)"
     />
     <div v-if="loading" class="note-sticky__status">{{ UI_ZH.common.loading }}</div>
     <p v-else-if="error" class="note-sticky__error">{{ error }}</p>
     <LiveMarkdownEditor v-else :content="content" @input="onContentInput" />
-    <footer class="note-sticky__footer">
-      <button type="button" class="note-sticky__delete" @click="confirmDelete">
-        {{ UI_ZH.note.delete }}
-      </button>
-    </footer>
+
+    <div
+      v-if="showCloseConfirm"
+      class="note-sticky__confirm-backdrop"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="UI_ZH.note.closeConfirm"
+    >
+      <div class="note-sticky__confirm">
+        <p class="note-sticky__confirm-text">{{ UI_ZH.note.closeConfirm }}</p>
+        <div class="note-sticky__confirm-actions">
+          <button type="button" @click="resolveCloseConfirm(false)">
+            {{ UI_ZH.note.closeConfirmCancel }}
+          </button>
+          <button type="button" class="note-sticky__confirm-danger" @click="resolveCloseConfirm(true)">
+            {{ UI_ZH.note.closeConfirmOk }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -98,6 +162,7 @@ async function confirmDelete() {
   border-radius: var(--sticky-radius);
   box-shadow: var(--sticky-shadow);
   overflow: hidden;
+  position: relative;
 }
 
 .note-sticky__status,
@@ -112,25 +177,49 @@ async function confirmDelete() {
   color: #c62828;
 }
 
-.note-sticky__footer {
-  flex-shrink: 0;
-  padding: 4px 8px 8px;
+.note-sticky__confirm-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.28);
+  z-index: 10;
+}
+
+.note-sticky__confirm {
+  width: min(100%, 280px);
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--sticky-chrome-bg);
+  box-shadow: var(--sticky-shadow);
+}
+
+.note-sticky__confirm-text {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.note-sticky__confirm-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
 }
 
-.note-sticky__delete {
+.note-sticky__confirm-actions button {
   border: none;
-  background: transparent;
-  color: #888;
-  font-size: 12px;
-  cursor: pointer;
-  padding: 4px 8px;
   border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--sticky-text);
 }
 
-.note-sticky__delete:hover {
-  color: #c62828;
-  background: rgba(198, 40, 40, 0.08);
+.note-sticky__confirm-danger {
+  background: #c62828 !important;
+  color: #fff !important;
 }
 </style>

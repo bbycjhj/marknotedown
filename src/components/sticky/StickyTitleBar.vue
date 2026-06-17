@@ -24,7 +24,7 @@ const emit = defineEmits<{
       :aria-pressed="pinned"
       :aria-label="pinned ? UI_ZH.window.unpinAria : UI_ZH.window.pinAria"
       :title="pinned ? UI_ZH.window.unpin : UI_ZH.window.pin"
-      @click="emit('togglePin')"
+      @click.stop="emit('togglePin')"
     >
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
         <path
@@ -38,7 +38,7 @@ const emit = defineEmits<{
       class="sticky-title-bar__close"
       :aria-label="UI_ZH.window.closeAria"
       :title="UI_ZH.window.close"
-      @click="emit('close')"
+      @click.stop="emit('close')"
     >
       ×
     </button>

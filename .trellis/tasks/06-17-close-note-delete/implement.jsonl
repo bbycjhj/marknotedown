@@ -1,0 +1,7 @@
+{"file": ".trellis/spec/guides/project-overview.md", "reason": "Product model: sticky notes, not document library"}
+{"file": ".trellis/spec/backend/window-management.md", "reason": "Close vs quit lifecycle — primary spec to update"}
+{"file": ".trellis/spec/backend/storage-guidelines.md", "reason": "delete_note and window-state orphan handling"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "NoteSticky.vue close flow"}
+{"file": ".trellis/spec/frontend/timing.md", "reason": "flushSave before close — 400ms debounce"}
+{"file": ".trellis/spec/frontend/localization.md", "reason": "UI_ZH strings for confirm dialog"}
+{"file": ".trellis/tasks/06-17-close-note-delete/prd.md", "reason": "Locked decisions D1–D5"}

@@ -8,6 +8,10 @@ export function saveWindowGeometry(
   return invoke('save_window_geometry', { noteId, geometry })
 }
 
+export function isAppExiting(): Promise<boolean> {
+  return invoke('is_app_exiting')
+}
+
 export function noteWindowClosed(noteId: string): Promise<void> {
   return invoke('note_window_closed', { noteId })
 }
