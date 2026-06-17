@@ -1,0 +1,21 @@
+{"file": ".trellis/spec/guides/project-overview.md", "reason": "Architecture, layer boundaries, MVP scope"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend pre-dev checklist and spec index"}
+{"file": ".trellis/spec/backend/directory-structure.md", "reason": "src-tauri module layout"}
+{"file": ".trellis/spec/backend/tauri-commands.md", "reason": "IPC command design and frontend wrapper pattern"}
+{"file": ".trellis/spec/backend/window-management.md", "reason": "Multi-window WebviewWindow model and tray lifecycle"}
+{"file": ".trellis/spec/backend/storage-guidelines.md", "reason": "Note files and window-state persistence"}
+{"file": ".trellis/spec/backend/platform-targets.md", "reason": "macOS-first testing and platform notes"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend pre-dev checklist and spec index"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "src/ folder organization"}
+{"file": ".trellis/spec/frontend/composables-guidelines.md", "reason": "useNoteWindow, useWindowPin, useLiveMarkdownPreview patterns"}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "markdown-it setup and preview safety"}
+{"file": ".trellis/spec/frontend/localization.md", "reason": "Chinese UI copy inventory and string file convention"}
+{"file": ".trellis/spec/frontend/note-title.md", "reason": "Title derivation rules from Markdown"}
+{"file": ".trellis/spec/frontend/visual-theme.md", "reason": "Yellow sticky theme CSS tokens"}
+{"file": ".trellis/spec/frontend/app-settings.md", "reason": "Settings window and markdown plugin toggles"}
+{"file": ".trellis/spec/frontend/toolchain.md", "reason": "pnpm commands and lockfile"}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "Textarea overlay implementation details"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "StickyTitleBar and LiveMarkdownEditor shell"}
+{"file": ".trellis/spec/frontend/timing.md", "reason": "Save 400ms and preview 80ms debounce"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "Composables only, no Pinia (T2)"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Vue ↔ Rust data flow boundaries"}

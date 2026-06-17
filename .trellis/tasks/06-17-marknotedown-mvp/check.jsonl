@@ -1,0 +1,21 @@
+{"file": ".trellis/spec/guides/project-overview.md", "reason": "Verify architecture and layer boundaries"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend quality checklist"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Rust clippy/check standards"}
+{"file": ".trellis/spec/backend/tauri-commands.md", "reason": "IPC contract review"}
+{"file": ".trellis/spec/backend/window-management.md", "reason": "Multi-window behavior verification"}
+{"file": ".trellis/spec/backend/storage-guidelines.md", "reason": "Persistence and window-state correctness"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Error handling review"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend quality checklist"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Build and type-check standards"}
+{"file": ".trellis/spec/frontend/app-settings.md", "reason": "Settings toggles affect all windows"}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "Plugin-on-settings rendering and html: false (T8)"}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "Textarea overlay (T7)"}
+{"file": ".trellis/spec/frontend/timing.md", "reason": "Preview 80ms / save 400ms debounce (T9)"}
+{"file": ".trellis/spec/frontend/note-title.md", "reason": "Title derivation (P5)"}
+{"file": ".trellis/spec/frontend/visual-theme.md", "reason": "Yellow sticky theme (P6)"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "StickyTitleBar frameless chrome (P3)"}
+{"file": ".trellis/spec/backend/platform-targets.md", "reason": "macOS-first verification (P7)"}
+{"file": ".trellis/spec/frontend/localization.md", "reason": "Verify Chinese copy and no English UI leaks"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "TS/Rust type alignment"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "No Pinia in MVP (T2)"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Cross-layer consistency"}
