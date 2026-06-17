@@ -2,22 +2,14 @@ import { onMounted, onBeforeUnmount } from 'vue'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import type { UnlistenFn } from '@tauri-apps/api/event'
 import { saveWindowGeometry } from '@/lib/tauri/windows'
+import { readWindowGeometry } from '@/lib/window-geometry'
 import { debounce } from '@/lib/debounce'
-import type { WindowGeometry } from '@/types/window'
 
 export function useWindowGeometry(noteId: string, pinned: { value: boolean }) {
   const debouncedSave = debounce(async () => {
     try {
       const win = getCurrentWindow()
-      const pos = await win.outerPosition()
-      const size = await win.outerSize()
-      const geometry: WindowGeometry = {
-        x: pos.x,
-        y: pos.y,
-        width: size.width,
-        height: size.height,
-        alwaysOnTop: pinned.value,
-      }
+      const geometry = await readWindowGeometry(win, pinned.value)
       await saveWindowGeometry(noteId, geometry)
     } catch {
       // best-effort

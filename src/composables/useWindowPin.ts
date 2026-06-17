@@ -1,7 +1,7 @@
 import { ref, onMounted } from 'vue'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { saveWindowGeometry } from '@/lib/tauri/windows'
-import type { WindowGeometry } from '@/types/window'
+import { readWindowGeometry } from '@/lib/window-geometry'
 
 export function useWindowPin(noteId: string) {
   const pinned = ref(false)
@@ -26,15 +26,7 @@ export function useWindowPin(noteId: string) {
   async function persistPin(alwaysOnTop: boolean) {
     try {
       const win = getCurrentWindow()
-      const pos = await win.outerPosition()
-      const size = await win.outerSize()
-      const geometry: WindowGeometry = {
-        x: pos.x,
-        y: pos.y,
-        width: size.width,
-        height: size.height,
-        alwaysOnTop,
-      }
+      const geometry = await readWindowGeometry(win, alwaysOnTop)
       await saveWindowGeometry(noteId, geometry)
     } catch {
       // geometry persist is best-effort

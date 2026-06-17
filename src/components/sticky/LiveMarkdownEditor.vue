@@ -1,153 +1,108 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { listen, type UnlistenFn } from '@tauri-apps/api/event'
+import { Compartment, EditorState } from '@codemirror/state'
+import { EditorView } from '@codemirror/view'
+import { getSettings } from '@/lib/tauri/settings'
+import { buildMarkdownExtensions } from '@/lib/codemirror/extensions'
 import { UI_ZH } from '@/constants/ui-zh'
+import type { AppSettings } from '@/types/settings'
 
-defineProps<{
+const props = defineProps<{
   content: string
-  html: string
 }>()
 
 const emit = defineEmits<{
   input: [value: string]
 }>()
 
-const previewRef = ref<HTMLElement | null>(null)
-const textareaRef = ref<HTMLTextAreaElement | null>(null)
+const containerRef = ref<HTMLElement | null>(null)
+const markdownCompartment = new Compartment()
 
-function onInput(event: Event) {
-  const value = (event.target as HTMLTextAreaElement).value
-  emit('input', value)
+let view: EditorView | null = null
+let unlistenSettings: UnlistenFn | null = null
+let syncingExternal = false
+
+function createState(doc: string, markdown: AppSettings['markdown']) {
+  return EditorState.create({
+    doc,
+    extensions: [
+      markdownCompartment.of(buildMarkdownExtensions(markdown, UI_ZH.editor.placeholder)),
+      EditorView.updateListener.of((update) => {
+        if (!update.docChanged || syncingExternal) return
+        emit('input', update.state.doc.toString())
+      }),
+    ],
+  })
 }
 
-function syncScrollFromInput() {
-  if (previewRef.value && textareaRef.value) {
-    previewRef.value.scrollTop = textareaRef.value.scrollTop
-    previewRef.value.scrollLeft = textareaRef.value.scrollLeft
-  }
+async function loadSettings() {
+  const appSettings = await getSettings()
+  return appSettings.markdown
 }
+
+onMounted(async () => {
+  if (!containerRef.value) return
+
+  const markdown = await loadSettings()
+  view = new EditorView({
+    parent: containerRef.value,
+    state: createState(props.content, markdown),
+  })
+
+  unlistenSettings = await listen<AppSettings>('settings-changed', (event) => {
+    if (!view) return
+    view.dispatch({
+      effects: markdownCompartment.reconfigure(
+        buildMarkdownExtensions(event.payload.markdown, UI_ZH.editor.placeholder),
+      ),
+    })
+  })
+})
+
+watch(
+  () => props.content,
+  (value) => {
+    if (!view) return
+    const current = view.state.doc.toString()
+    if (value === current) return
+    syncingExternal = true
+    view.dispatch({
+      changes: { from: 0, to: view.state.doc.length, insert: value },
+    })
+    syncingExternal = false
+  },
+)
+
+onBeforeUnmount(() => {
+  unlistenSettings?.()
+  view?.destroy()
+  view = null
+})
 </script>
 
 <template>
-  <div class="live-md-editor">
-    <div
-      ref="previewRef"
-      class="live-md-editor__preview markdown-preview"
-      v-html="html"
-    />
-    <textarea
-      ref="textareaRef"
-      class="live-md-editor__input"
-      :value="content"
-      :placeholder="UI_ZH.editor.placeholder"
-      :aria-label="UI_ZH.editor.aria"
-      spellcheck="false"
-      @input="onInput"
-      @scroll="syncScrollFromInput"
-    />
-  </div>
+  <div ref="containerRef" class="live-md-editor" :aria-label="UI_ZH.editor.aria" />
 </template>
 
 <style scoped>
 .live-md-editor {
-  --editor-font-size: 15px;
-  --editor-line-height: 1.6;
-  --editor-padding: 12px;
-  --editor-font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-
-  position: relative;
   flex: 1;
-  overflow: hidden;
   min-height: 0;
+  overflow: hidden;
 }
 
-.live-md-editor__preview,
-.live-md-editor__input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: var(--editor-padding);
-  font-size: var(--editor-font-size);
-  line-height: var(--editor-line-height);
-  font-family: var(--editor-font-family);
-  box-sizing: border-box;
-  overflow: auto;
-  border: none;
+.live-md-editor :deep(.cm-editor) {
+  height: 100%;
   outline: none;
+}
+
+.live-md-editor :deep(.cm-scroller) {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.live-md-editor__preview::-webkit-scrollbar,
-.live-md-editor__input::-webkit-scrollbar {
+.live-md-editor :deep(.cm-scroller::-webkit-scrollbar) {
   display: none;
-}
-
-.live-md-editor__input {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  white-space: pre-wrap;
-  tab-size: 4;
-  color: transparent;
-  caret-color: var(--sticky-text);
-  background: transparent;
-  resize: none;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.live-md-editor__preview {
-  pointer-events: none;
-}
-
-.live-md-editor__preview :deep(.mirror-line) {
-  margin: 0;
-  padding: 0;
-  min-height: calc(var(--editor-font-size) * var(--editor-line-height));
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  font-size: inherit;
-  line-height: inherit;
-  font-family: inherit;
-}
-
-.live-md-editor__preview :deep(.mirror-line--h1),
-.live-md-editor__preview :deep(.mirror-line--h2),
-.live-md-editor__preview :deep(.mirror-line--h3),
-.live-md-editor__preview :deep(.mirror-line--h4),
-.live-md-editor__preview :deep(.mirror-line--h5),
-.live-md-editor__preview :deep(.mirror-line--h6) {
-  font-weight: 600;
-  color: #222;
-}
-
-.live-md-editor__preview :deep(.mirror-line--blockquote) {
-  color: #555;
-}
-
-.live-md-editor__preview :deep(.mirror-line--code),
-.live-md-editor__preview :deep(.mirror-line--code-fence) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  background: rgba(0, 0, 0, 0.04);
-}
-
-.live-md-editor__preview :deep(.mirror-line--task) {
-  color: #333;
-}
-
-.live-md-editor__preview :deep(.mirror-line a) {
-  color: #1565c0;
-}
-
-.live-md-editor__preview :deep(.mirror-line code) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.92em;
-  background: rgba(0, 0, 0, 0.06);
-  padding: 0.1em 0.3em;
-  border-radius: 3px;
-}
-
-.live-md-editor__preview :deep(.mirror-line strong) {
-  font-weight: 600;
 }
 </style>

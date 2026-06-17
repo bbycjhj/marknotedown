@@ -7,7 +7,6 @@ import { useNoteWindow } from '@/composables/useNoteWindow'
 import { useNoteTitle } from '@/composables/useNoteTitle'
 import { useWindowPin } from '@/composables/useWindowPin'
 import { useWindowGeometry } from '@/composables/useWindowGeometry'
-import { useLiveMarkdownPreview } from '@/composables/useLiveMarkdownPreview'
 import { deleteNote } from '@/lib/tauri/notes'
 import { noteWindowClosed } from '@/lib/tauri/windows'
 import { debounce } from '@/lib/debounce'
@@ -23,8 +22,6 @@ const { content, loading, error, load, onContentInput, flushSave } = useNoteWind
 const { title } = useNoteTitle(content)
 const { pinned, togglePin } = useWindowPin(props.noteId)
 useWindowGeometry(props.noteId, pinned)
-const { html } = useLiveMarkdownPreview(content)
-
 const debouncedSetTitle = debounce(async (t: string) => {
   try {
     await getCurrentWindow().setTitle(t)
@@ -77,12 +74,7 @@ async function confirmDelete() {
     />
     <div v-if="loading" class="note-sticky__status">{{ UI_ZH.common.loading }}</div>
     <p v-else-if="error" class="note-sticky__error">{{ error }}</p>
-    <LiveMarkdownEditor
-      v-else
-      :content="content"
-      :html="html"
-      @input="onContentInput"
-    />
+    <LiveMarkdownEditor v-else :content="content" @input="onContentInput" />
     <footer class="note-sticky__footer">
       <button type="button" class="note-sticky__delete" @click="confirmDelete">
         {{ UI_ZH.note.delete }}
