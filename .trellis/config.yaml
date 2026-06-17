@@ -1,6 +1,5 @@
 # Trellis Configuration
-# MarkNoteDown — Tauri 2 + Vue 3 desktop sticky notes (Markdown + markdown-it)
-# Spec layers: backend = src-tauri (Rust), frontend = src/ (Vue)
+# Project-level settings for the Trellis workflow system
 #
 # All values have sensible defaults. Only override what you need.
 

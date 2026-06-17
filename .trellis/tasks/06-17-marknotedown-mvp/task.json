@@ -1,0 +1,30 @@
+{
+  "id": "06-17-marknotedown-mvp",
+  "name": "06-17-marknotedown-mvp",
+  "title": "MarkNoteDown MVP: scaffold and sticky notes",
+  "description": "Multi-window sticky notes with Markdown live preview per prd.md",
+  "status": "in_progress",
+  "dev_type": "feature",
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "bbycjhj",
+  "assignee": "bbycjhj",
+  "createdAt": "2026-06-17",
+  "completedAt": null,
+  "branch": "dev",
+  "base_branch": null,
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [
+    ".trellis/spec/",
+    "src/",
+    "src-tauri/"
+  ],
+  "notes": "All P1-P7 and T1-T9 decisions locked in spec; basic Tauri scaffold committed",
+  "meta": {}
+}

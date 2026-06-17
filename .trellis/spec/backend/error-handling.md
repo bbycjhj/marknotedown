@@ -36,6 +36,41 @@ Use `serde` tagging so TypeScript can discriminate on `kind`.
 | Commands | No `.unwrap()` on user-facing paths; map to `NoteError` |
 | Frontend wrapper | `try/catch` on `invoke`, narrow by error shape |
 
+### Cross-domain `?` (WindowError → NoteError)
+
+Commands that call window helpers (e.g. `create_note` → `open_note_window`) must convert errors at the command boundary:
+
+```rust
+impl From<WindowError> for NoteError {
+    fn from(e: WindowError) -> Self {
+        match e {
+            WindowError::Io { message } | WindowError::Window { message } => {
+                NoteError::Io { message }
+            }
+        }
+    }
+}
+```
+
+Without this, `?` in an async command returning `Result<_, NoteError>` fails to compile.
+
+### Tray / internal helpers using `Box<dyn Error>`
+
+Any error type propagated with `?` into `Result<_, Box<dyn std::error::Error>>` must implement **`Display` + `std::error::Error`**:
+
+```rust
+impl std::fmt::Display for WindowError { /* ... */ }
+impl std::error::Error for WindowError {}
+```
+
+### Tauri trait imports
+
+`AppHandle::get_webview_window` comes from `tauri::Manager`. Import it in every module that resolves windows by label:
+
+```rust
+use tauri::Manager;
+```
+
 ---
 
 ## Logging vs User Messages

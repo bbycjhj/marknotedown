@@ -18,6 +18,14 @@ Use Tauri's app data directory API:
 app.path().app_data_dir()  // via tauri::Manager
 ```
 
+**Path helper return type:** `app.path().app_data_dir()` returns `Result<PathBuf, tauri::Error>`, not `std::io::Error`. When storage helpers standardize on `std::io::Error`, map explicitly:
+
+```rust
+app.path()
+    .app_data_dir()
+    .map_err(|e| std::io::Error::other(e.to_string()))
+```
+
 ## Note File Format (T3 — locked)
 
 | Aspect | Rule |
