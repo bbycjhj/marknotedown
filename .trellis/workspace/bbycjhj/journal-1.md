@@ -39,3 +39,36 @@
 ### Next Steps
 
 - None - task complete
+
+
+## Session 2: 关闭便签时确认并删除文档
+
+**Date**: 2026-06-17
+**Task**: 关闭便签时确认并删除文档
+**Branch**: `dev`
+
+### Summary
+
+关窗即删便签：应用内确认框、app_exiting 区分退出、Cmd+W 快捷键拦截；type-check/cargo check 通过
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `f8d22ea` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
