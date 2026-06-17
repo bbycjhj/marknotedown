@@ -5,3 +5,37 @@
 
 ---
 
+
+
+## Session 1: CodeMirror 6 方案 A 重构完成
+
+**Date**: 2026-06-17
+**Task**: CodeMirror 6 方案 A 重构完成
+**Branch**: `dev`
+
+### Summary
+
+减法重构 CM6 live preview：单一 decoration 插件、嵌套列表与有序列表重编号、Tab 4 空格、修复窗口几何 inner 逻辑像素保存。质量检查通过，任务已归档。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `71b4dee` | (see git log) |
+| `ab3c240` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
