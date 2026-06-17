@@ -38,15 +38,20 @@ let unlistenClose: (() => void) | null = null
 async function handleClose() {
   if (closing) return
   closing = true
-  await flushSave()
-  await noteWindowClosed(props.noteId)
-  await getCurrentWindow().close()
+  try {
+    await flushSave()
+    await noteWindowClosed(props.noteId)
+    unlistenClose?.()
+    unlistenClose = null
+    await getCurrentWindow().destroy()
+  } catch {
+    closing = false
+  }
 }
 
 onMounted(async () => {
   await load()
   unlistenClose = await getCurrentWindow().onCloseRequested(async (event) => {
-    if (closing) return
     event.preventDefault()
     await handleClose()
   })

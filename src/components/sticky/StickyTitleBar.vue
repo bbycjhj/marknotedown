@@ -14,7 +14,7 @@ const emit = defineEmits<{
 
 <template>
   <header class="sticky-title-bar">
-    <div class="sticky-title-bar__drag" data-tauri-drag-region="deep">
+    <div class="sticky-title-bar__drag" data-tauri-drag-region>
       <span class="sticky-title-bar__title">{{ title }}</span>
     </div>
     <button
