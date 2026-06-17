@@ -118,6 +118,8 @@ Register window event listeners in Rust or frontend for `Moved`, `Resized` → d
 
 **App quit** (tray「退出」): set `app_exiting` flag → windows close with flush only — **do not** confirm or delete files; restore on next launch.
 
+**Cmd+W / Ctrl+W**: when the CodeMirror editor has focus, macOS may not emit `onCloseRequested`; capture `Mod-w` in `NoteSticky` (capture-phase `keydown`) and route to the same close flow as ×.
+
 ### Quit app
 
 - Persist which note windows were open + geometries
