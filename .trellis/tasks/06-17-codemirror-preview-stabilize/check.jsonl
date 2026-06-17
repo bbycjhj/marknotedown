@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "Quality check checklist"}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "Verify CM6 approach A compliance"}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "Preview and settings behavior"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint and type-check expectations"}
+{"file": ".trellis/tasks/06-17-codemirror-preview-stabilize/prd.md", "reason": "Acceptance criteria"}

@@ -16,7 +16,7 @@ Each **note window** mounts its own composable instances — no global note list
 
 ## Naming
 
-- File: `useNoteWindow.ts`, `useLiveMarkdownPreview.ts`
+- File: `useNoteWindow.ts`, `useNoteTitle.ts`
 - Export: `export function useNoteWindow(noteId: string) { ... }`
 - One primary concern per composable
 
@@ -76,7 +76,6 @@ export function useNoteWindow(noteId: string) {
 | `useNoteWindow` | Load/save note content; **400ms** save debounce (T9) |
 | `useWindowPin` | Pin toggle, `setAlwaysOnTop`, sync with persisted state |
 | `useWindowGeometry` | Move/resize → `save_window_state` (~300ms) |
-| `useLiveMarkdownPreview` | Render HTML; **80ms** debounce (separate from save) |
 | `useNoteTitle` | Derived title + debounced `setTitle` |
 | `useAppSettings` | Load/save `settings.json`; used in Settings window (T6) |
 
@@ -87,7 +86,7 @@ export function useNoteWindow(noteId: string) {
 - Composables may call other composables sparingly — avoid deep chains
 - Return refs/readonly refs and methods; don't return huge opaque objects
 - Auto-save: debounce **`400ms`** in `useNoteWindow` (T9) — not per keystroke IPC
-- Preview: debounce **`80ms`** in `useLiveMarkdownPreview` — independent timer
+- Preview: CodeMirror ViewPlugins in `LiveMarkdownEditor` — synchronous; no separate debounce
 - Cleanup: `onUnmounted` / `onBeforeUnmount` for timers; flush save on window close
 
 ---

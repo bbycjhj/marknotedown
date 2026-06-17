@@ -1,0 +1,9 @@
+{"file": ".trellis/spec/guides/project-overview.md", "reason": "Architecture and MVP scope"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend pre-dev checklist"}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "CM6 editor component contract"}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "Preview pipeline and plugin toggles"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "LiveMarkdownEditor shell in NoteSticky"}
+{"file": ".trellis/spec/frontend/visual-theme.md", "reason": "Yellow sticky CM theme tokens"}
+{"file": ".trellis/spec/frontend/app-settings.md", "reason": "taskLists / typographer settings reload"}
+{"file": ".trellis/spec/frontend/timing.md", "reason": "Save debounce vs preview timing"}
+{"file": ".trellis/tasks/06-17-codemirror-preview-stabilize/research/codemirror-bugs.md", "reason": "Known bugs and approach A decisions"}

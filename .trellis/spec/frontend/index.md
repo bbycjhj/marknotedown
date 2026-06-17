@@ -14,7 +14,7 @@
 | [Component Guidelines](./component-guidelines.md) | SFC patterns, props, styling |
 | [Composables Guidelines](./composables-guidelines.md) | Shared Vue logic (`use*` functions) |
 | [Markdown Rendering](./markdown-rendering.md) | markdown-it factory, plugins, HTML safety (T6/T8) |
-| [Live Markdown Editor](./live-markdown-editor.md) | `<textarea>` overlay implementation (T7) |
+| [Live Markdown Editor](./live-markdown-editor.md) | CodeMirror 6 live preview (T7) |
 | [Localization](./localization.md) | Chinese UI copy (MVP) |
 | [Note Title](./note-title.md) | Derived title from `# heading` / first line |
 | [Visual Theme](./visual-theme.md) | Yellow sticky colors and CSS tokens |

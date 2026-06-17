@@ -8,7 +8,7 @@
 
 | Action | Debounce | Composable / location |
 |--------|----------|------------------------|
-| **Preview render** | **80ms** | `useLiveMarkdownPreview` |
+| **Preview render** | **synchronous** (CM ViewPlugins) | `LiveMarkdownEditor` / `src/lib/codemirror/` |
 | **Auto-save note** | **400ms** | `useNoteWindow` → `save_note` |
 | **Window geometry** | **300ms** | `useWindowGeometry` → `save_window_state` |
 | **Window title update** | **300ms** | `useNoteTitle` → `setTitle` (optional, avoid OS thrashing) |

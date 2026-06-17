@@ -17,9 +17,10 @@ src/
 ├── assets/
 ├── components/
 │   └── sticky/          # NoteSticky, StickyTitleBar, LiveMarkdownEditor
-├── composables/         # useNoteWindow, useNoteTitle, useWindowPin, useWindowGeometry, useLiveMarkdownPreview
+├── composables/         # useNoteWindow, useNoteTitle, useWindowPin, useWindowGeometry
 ├── lib/
-│   ├── markdown/
+│   ├── codemirror/      # CM6 extensions: live-preview, task-widgets, theme
+│   ├── markdown/        # markdown-it helpers (typographer inline)
 │   ├── note-title.ts    # deriveTitle() pure function
 │   └── tauri/           # notes.ts, windows.ts
 ├── types/
@@ -38,7 +39,8 @@ There is **no** sidebar or note-list view in the main layout — MVP tray does *
 | `components/notes/` | Note-specific UI |
 | `components/ui/` | Reusable, domain-agnostic widgets |
 | `composables/` | Stateful logic shared across components |
-| `lib/markdown/` | markdown-it configuration only |
+| `lib/codemirror/` | CodeMirror 6 ViewPlugins + theme for live preview |
+| `lib/markdown/` | markdown-it configuration (typographer helper) |
 | `lib/tauri/` | All `invoke` calls |
 | `types/` | Shared TS interfaces |
 

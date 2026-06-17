@@ -24,10 +24,10 @@ Each floating note window is isolated. State does not need to sync across Vue ro
 
 | State | Location | Example |
 |-------|----------|---------|
-| UI-only | Component `ref` | textarea focus, scroll position |
+| UI-only | Component `ref` | CodeMirror view instance, editor focus |
 | Note session | Composable | `useNoteWindow` — content buffer, save status |
 | Window chrome | Composable | `useWindowPin`, `useWindowGeometry` |
-| Preview | Composable | `useLiveMarkdownPreview` — derived HTML |
+| Preview | `LiveMarkdownEditor` + `lib/codemirror/` | CM ViewPlugins — live decorations |
 | Persisted | Rust via Tauri | `.md` on disk, `window-state.json` |
 
 ---
@@ -37,7 +37,7 @@ Each floating note window is isolated. State does not need to sync across Vue ro
 ```
 useNoteWindow(noteId)     → load content, debounced save, delete
 useNoteTitle(content)     → derived title (computed)
-useLiveMarkdownPreview    → overlay HTML + scroll sync
+LiveMarkdownEditor        → CodeMirror 6 + live preview plugins
 useWindowPin              → pin toggle + persist
 useWindowGeometry         → move/resize debounce → Rust
 ```
