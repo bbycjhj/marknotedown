@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "Verify live preview acceptance criteria after R2"}
+{"file": ".trellis/spec/frontend/timing.md", "reason": "Verify debounce/flush behavior unchanged"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Lint, type-check, test bar"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "cargo check and storage correctness"}

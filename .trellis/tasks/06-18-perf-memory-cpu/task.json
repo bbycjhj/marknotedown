@@ -1,0 +1,30 @@
+{
+  "id": "perf-memory-cpu",
+  "name": "perf-memory-cpu",
+  "title": "内存与 CPU 性能优化",
+  "description": "降低编辑 CPU 与内存压力：CM 同步解耦、live preview 视口优化、标题 debounce、window-state 缓存",
+  "status": "in_progress",
+  "dev_type": null,
+  "scope": "frontend+backend: editor sync, live-preview, title debounce, window-state cache, bundle",
+  "package": null,
+  "priority": "P2",
+  "creator": "bbycjhj",
+  "assignee": "bbycjhj",
+  "createdAt": "2026-06-18",
+  "completedAt": null,
+  "branch": null,
+  "base_branch": "dev",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "06-18-perf-editor-preview",
+    "06-18-perf-title-window-state",
+    "06-18-perf-bundle-cleanup"
+  ],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

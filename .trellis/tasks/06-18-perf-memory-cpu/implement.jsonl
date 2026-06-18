@@ -1,0 +1,12 @@
+{"file": ".trellis/spec/guides/project-overview.md", "reason": "Tauri multi-window architecture constraints"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend pre-dev checklist"}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "LiveMarkdownEditor contract and CM integration"}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "Live preview pipeline — must preserve semantics after optimization"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "useNoteWindow content buffer — update after R1"}
+{"file": ".trellis/spec/frontend/timing.md", "reason": "Debounce intervals for save, geometry, title"}
+{"file": ".trellis/spec/frontend/composables-guidelines.md", "reason": "Composable patterns for useNoteWindow / useNoteTitle changes"}
+{"file": ".trellis/spec/frontend/note-title.md", "reason": "deriveTitle behavior and window title rules"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "NoteSticky + LiveMarkdownEditor shell"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend pre-dev checklist"}
+{"file": ".trellis/spec/backend/storage-guidelines.md", "reason": "window-state.json persistence — update after R4 cache"}
+{"file": ".trellis/spec/backend/window-management.md", "reason": "Per-note Webview lifecycle"}
