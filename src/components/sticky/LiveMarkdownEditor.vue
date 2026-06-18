@@ -5,6 +5,7 @@ import { Compartment, EditorState } from '@codemirror/state'
 import { EditorView } from '@codemirror/view'
 import { getSettings } from '@/lib/tauri/settings'
 import { buildMarkdownExtensions } from '@/lib/codemirror/extensions'
+import { dispatchMarkdownMenuAction, listenWindowMenuAction } from '@/lib/menu-action'
 import { UI_ZH } from '@/constants/ui-zh'
 import type { AppSettings } from '@/types/settings'
 
@@ -21,6 +22,7 @@ const markdownCompartment = new Compartment()
 
 let view: EditorView | null = null
 let unlistenSettings: UnlistenFn | null = null
+let unlistenMenu: UnlistenFn | null = null
 let syncingExternal = false
 
 function createState(doc: string, markdown: AppSettings['markdown']) {
@@ -58,6 +60,10 @@ onMounted(async () => {
       ),
     })
   })
+
+  unlistenMenu = await listenWindowMenuAction<string>((payload) => {
+    dispatchMarkdownMenuAction(view, payload)
+  })
 })
 
 watch(
@@ -76,6 +82,7 @@ watch(
 
 onBeforeUnmount(() => {
   unlistenSettings?.()
+  unlistenMenu?.()
   view?.destroy()
   view = null
 })

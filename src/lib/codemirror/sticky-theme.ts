@@ -17,7 +17,6 @@ export const stickyEditorTheme = EditorView.theme(
     },
     '.cm-content': {
       padding: '12px',
-      caretColor: 'var(--sticky-text)',
       minHeight: '100%',
     },
     '.cm-line': {

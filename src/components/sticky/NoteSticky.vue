@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { getCurrentWindow } from '@tauri-apps/api/window'
+import { dispatchNoteMenuAction, listenWindowMenuAction } from '@/lib/menu-action'
 import StickyTitleBar from '@/components/sticky/StickyTitleBar.vue'
 import LiveMarkdownEditor from '@/components/sticky/LiveMarkdownEditor.vue'
 import { useNoteWindow } from '@/composables/useNoteWindow'
@@ -36,6 +37,7 @@ const showCloseConfirm = ref(false)
 
 let closing = false
 let unlistenClose: (() => void) | null = null
+let unlistenMenu: (() => void) | null = null
 let confirmResolver: ((confirmed: boolean) => void) | null = null
 
 function isEmptyNote(): boolean {
@@ -63,6 +65,8 @@ async function finishClose(deleteFile: boolean) {
     await flushSave()
     unlistenClose?.()
     unlistenClose = null
+    unlistenMenu?.()
+    unlistenMenu = null
     if (deleteFile) {
       try {
         await deleteNote(props.noteId)
@@ -96,6 +100,12 @@ function onCloseShortcut(event: KeyboardEvent) {
 onMounted(async () => {
   await load()
   window.addEventListener('keydown', onCloseShortcut, { capture: true })
+  unlistenMenu = await listenWindowMenuAction<string>((payload) => {
+    dispatchNoteMenuAction(payload, {
+      onClose: () => void requestClose(true),
+      onTogglePin: () => void togglePin(),
+    })
+  })
   unlistenClose = await getCurrentWindow().onCloseRequested(async (event) => {
     if (closing) return
     event.preventDefault()
@@ -113,6 +123,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onCloseShortcut, { capture: true })
+  unlistenMenu?.()
   unlistenClose?.()
   resolveCloseConfirm(false)
 })

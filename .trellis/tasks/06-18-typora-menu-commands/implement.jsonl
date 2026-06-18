@@ -1,0 +1,4 @@
+{"_example": "Fill with {\"file\": \"<path>\", \"reason\": \"<why>\"}. Put spec/research files only — no code paths. Run `python3 .trellis/scripts/get_context.py --mode packages` to list available specs. Delete this line once real entries are added."}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "CodeMirror live preview constraints and extension layout"}
+{"file": ".trellis/spec/frontend/localization.md", "reason": "Chinese menu labels convention"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Vue component patterns for editor integration"}

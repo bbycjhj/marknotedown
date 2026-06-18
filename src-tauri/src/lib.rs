@@ -1,3 +1,4 @@
+mod app_menu;
 mod app_state;
 mod commands;
 mod models;
@@ -16,6 +17,11 @@ pub fn run() {
             app.manage(AppState::new());
             let _ = storage::settings::load(app.handle());
             tray::setup_tray(app.handle())?;
+            app_menu::setup(app)?;
+
+            app.on_menu_event(|app, event| {
+                app_menu::handle_menu_event(app, event.id().as_ref());
+            });
 
             let handle = app.handle().clone();
             tauri::async_runtime::spawn(async move {
