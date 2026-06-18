@@ -1,0 +1,61 @@
+<svg width="512" height="512" viewBox="0 0 512 512"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <!-- background -->
+  <rect x="24" y="24"
+        width="464"
+        height="464"
+        rx="96"
+        fill="#F5F5F7"/>
+
+  <g transform="translate(256 256) scale(1.22) translate(-256 -256)">
+    <!-- back note -->
+    <rect x="120"
+          y="120"
+          width="220"
+          height="220"
+          rx="36"
+          fill="#A7D97F"/>
+
+    <!-- front note -->
+    <rect x="180"
+          y="180"
+          width="220"
+          height="220"
+          rx="36"
+          fill="#FFD54F"/>
+
+    <!-- M -->
+    <path d="
+        M235 320
+        L235 250
+        L270 295
+        L305 250
+        L305 320"
+        fill="none"
+        stroke="#7A5C00"
+        stroke-width="16"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+    <!-- down arrow -->
+    <path d="
+        M345 250
+        L345 320"
+        fill="none"
+        stroke="#7A5C00"
+        stroke-width="16"
+        stroke-linecap="round"/>
+
+    <path d="
+        M325 300
+        L345 320
+        L365 300"
+        fill="none"
+        stroke="#7A5C00"
+        stroke-width="16"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  </g>
+
+</svg>
