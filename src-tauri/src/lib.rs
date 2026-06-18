@@ -15,6 +15,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             app.manage(AppState::new());
+            app.manage(storage::window_state::WindowStateCache::new());
             let _ = storage::settings::load(app.handle());
             tray::setup_tray(app.handle())?;
             app_menu::setup(app)?;
@@ -61,12 +62,18 @@ pub fn run() {
         .build(tauri::generate_context!())
         .expect("error while running tauri application")
         .run(|app_handle, event| {
-            if let tauri::RunEvent::ExitRequested { api, code, .. } = event {
-                if code.is_some() {
-                    app_state::set_app_exiting(app_handle);
-                } else {
-                    api.prevent_exit();
+            match event {
+                tauri::RunEvent::ExitRequested { api, code, .. } => {
+                    if code.is_some() {
+                        app_state::set_app_exiting(app_handle);
+                    } else {
+                        api.prevent_exit();
+                    }
                 }
+                tauri::RunEvent::Exit => {
+                    let _ = storage::window_state::flush(app_handle);
+                }
+                _ => {}
             }
         });
 }
