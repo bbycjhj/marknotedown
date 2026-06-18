@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 3
+- **Total Sessions**: 4
 - **Last Active**: 2026-06-18
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~109 | Active |
+| `journal-1.md` | ~142 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 4 | 2026-06-18 | Typora format menus and drawSelection cursor fix | `6e6aa97` | `dev` |
 | 3 | 2026-06-18 | GFM 任务列表勾选框 live preview | `7a5acd7`, `f305d61`, `548510b` | `dev` |
 | 2 | 2026-06-17 | 关闭便签时确认并删除文档 | `f8d22ea` | `dev` |
 | 1 | 2026-06-17 | CodeMirror 6 方案 A 重构完成 | `71b4dee`, `ab3c240` | `dev` |

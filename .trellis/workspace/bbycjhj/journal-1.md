@@ -107,3 +107,36 @@
 ### Next Steps
 
 - None - task complete
+
+
+## Session 4: Typora format menus and drawSelection cursor fix
+
+**Date**: 2026-06-18
+**Task**: Typora format menus and drawSelection cursor fix
+**Branch**: `dev`
+
+### Summary
+
+Added native format/paragraph menus with window-scoped menu-action dispatch, markdown command keymap, Vitest coverage (53 tests), and drawSelection to fix WebKit ghost caret after undo/redo.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `6e6aa97` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
