@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 5
+- **Total Sessions**: 6
 - **Last Active**: 2026-06-18
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~175 | Active |
+| `journal-1.md` | ~212 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 6 | 2026-06-18 | 内存与 CPU 性能优化 | `f9a4808`, `6a74837`, `c39193d`, `03462ac`, `b697af1` | `dev` |
 | 5 | 2026-06-18 | 便签六种预设颜色切换 | `c49569c` | `dev` |
 | 4 | 2026-06-18 | Typora format menus and drawSelection cursor fix | `6e6aa97` | `dev` |
 | 3 | 2026-06-18 | GFM 任务列表勾选框 live preview | `7a5acd7`, `f305d61`, `548510b` | `dev` |

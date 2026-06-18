@@ -173,3 +173,40 @@ Added native format/paragraph menus with window-scoped menu-action dispatch, mar
 ### Next Steps
 
 - None - task complete
+
+
+## Session 6: 内存与 CPU 性能优化
+
+**Date**: 2026-06-18
+**Task**: 内存与 CPU 性能优化
+**Branch**: `dev`
+
+### Summary
+
+完成 P0–P2 性能优化：CM 编辑同步解耦、live preview 视口/行级重建、标题流式派生+300ms debounce、Rust window-state 内存缓存、history 深度限制、Settings 懒加载与 CodeMirror 拆包、移除未用 markdown-it。68 tests / build / cargo check 通过。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `f9a4808` | (see git log) |
+| `6a74837` | (see git log) |
+| `c39193d` | (see git log) |
+| `03462ac` | (see git log) |
+| `b697af1` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
