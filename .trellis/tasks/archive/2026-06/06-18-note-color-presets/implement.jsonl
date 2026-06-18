@@ -1,0 +1,6 @@
+{"_example": "Fill with {\"file\": \"<path>\", \"reason\": \"<why>\"}. Put spec/research files only — no code paths. Run `python3 .trellis/scripts/get_context.py --mode packages` to list available specs. Delete this line once real entries are added."}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "StickyTitleBar chrome patterns"}
+{"file": ".trellis/spec/frontend/visual-theme.md", "reason": "CSS token conventions for sticky colors"}
+{"file": ".trellis/spec/frontend/composables-guidelines.md", "reason": "useNoteColor composable pattern"}
+{"file": ".trellis/spec/frontend/localization.md", "reason": "Chinese UI strings"}
+{"file": ".trellis/tasks/06-18-note-color-presets/research/storage-and-ui.md", "reason": "Storage and color preset research"}
