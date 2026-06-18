@@ -7,6 +7,7 @@ import { keymap, placeholder } from '@codemirror/view'
 import type { MarkdownSettings } from '@/types/settings'
 import { LIST_INDENT_SPACES, MARKDOWN_INDENT } from '@/lib/codemirror/constants'
 import { markdownTaskListsFacet } from '@/lib/codemirror/facets'
+import { markdownEditMode } from '@/lib/codemirror/edit-mode'
 import { markdownLivePreview } from '@/lib/codemirror/live-preview'
 import { stickyEditorTheme } from '@/lib/codemirror/sticky-theme'
 
@@ -24,6 +25,7 @@ export function buildMarkdownExtensions(
     }),
     stickyEditorTheme,
     markdownTaskListsFacet.of(opts.taskLists),
+    markdownEditMode(),
     markdownLivePreview(),
     placeholder(placeholderText),
     Prec.highest(keymap.of([indentWithTab])),

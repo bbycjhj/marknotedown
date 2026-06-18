@@ -26,6 +26,12 @@ export const stickyEditorTheme = EditorView.theme(
     '.cm-cursor, .cm-dropCursor': {
       borderLeftColor: 'var(--sticky-text)',
     },
+    '&[data-editing="false"] .cm-cursor, &[data-editing="false"] .cm-dropCursor': {
+      display: 'none',
+    },
+    '&[data-editing="false"] .cm-selectionBackground': {
+      backgroundColor: 'transparent !important',
+    },
     '&.cm-focused .cm-selectionBackground, .cm-selectionBackground': {
       backgroundColor: 'rgba(0, 0, 0, 0.12) !important',
     },

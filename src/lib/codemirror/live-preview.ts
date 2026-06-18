@@ -14,6 +14,7 @@ import {
   LIST_DEPTH_PAD_EM,
   LIST_INDENT_SPACES,
 } from '@/lib/codemirror/constants'
+import { isMarkdownEditMode, editModeEffectChanged } from '@/lib/codemirror/edit-mode'
 import { markdownTaskListsFacet } from '@/lib/codemirror/facets'
 
 const HIDE_MARK_NODES = new Set([
@@ -32,6 +33,7 @@ const hideMark = Decoration.replace({})
 type PendingDeco = { from: number; to: number; value: Decoration }
 
 function isActiveLine(state: EditorState, pos: number): boolean {
+  if (!isMarkdownEditMode(state)) return false
   return (
     state.doc.lineAt(state.selection.main.head).number ===
     state.doc.lineAt(pos).number
@@ -441,7 +443,8 @@ export function markdownLivePreview() {
         if (
           update.docChanged ||
           update.selectionSet ||
-          update.viewportChanged
+          update.viewportChanged ||
+          editModeEffectChanged(update)
         ) {
           this.decorations = buildDecorations(update.view)
         }
