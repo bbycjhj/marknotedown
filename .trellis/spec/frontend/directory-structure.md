@@ -17,7 +17,7 @@ src/
 ├── assets/
 ├── components/
 │   └── sticky/          # NoteSticky, StickyTitleBar, LiveMarkdownEditor
-├── composables/         # useNoteWindow, useNoteTitle, useWindowPin, useWindowGeometry
+├── composables/         # useNoteWindow, useNoteTitle, useWindowPin, useWindowGeometry, useNoteColor
 ├── lib/
 │   ├── codemirror/      # CM6 extensions: facets, live-preview, theme
 │   ├── markdown/        # markdown-it helpers (typographer inline)

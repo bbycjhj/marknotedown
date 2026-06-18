@@ -8,6 +8,12 @@ export function saveWindowGeometry(
   return invoke('save_window_geometry', { noteId, geometry })
 }
 
+export function getWindowGeometry(
+  noteId: string,
+): Promise<WindowGeometry | null> {
+  return invoke('get_window_geometry', { noteId })
+}
+
 export function isAppExiting(): Promise<boolean> {
   return invoke('is_app_exiting')
 }

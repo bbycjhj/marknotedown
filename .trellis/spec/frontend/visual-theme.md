@@ -16,7 +16,24 @@
 | Text | Dark gray body `#333`; headings slightly darker |
 | Pin active | Accent, e.g. `#F9A825` (amber) for pinned state icon |
 
+### Note color presets (per note)
+
+| id | bg | chrome |
+|----|-----|--------|
+| `yellow` (default) | `#fff9c4` | `#fff59d` |
+| `pink` | `#fce4ec` | `#f8bbd0` |
+| `green` | `#e8f5e9` | `#c8e6c9` |
+| `blue` | `#e3f2fd` | `#bbdefb` |
+| `purple` | `#f3e5f5` | `#e1bee7` |
+| `orange` | `#fff3e0` | `#ffe0b2` |
+
+- UI: `StickyColorPicker` in title bar (left of pin).
+- Persistence: `WindowGeometry.color` in `window-state.json` via `get_window_geometry` / `save_window_geometry`.
+- Composable: `useNoteColor(noteId)`; geometry saves merge color via `window-geometry-persist.ts`.
+
 Define tokens in `src/assets/sticky-theme.css` as CSS variables — import globally in `main.ts`. Components use `<style scoped>` + vars (**T1**).
+
+Per-note color overrides: `NoteSticky` sets `--sticky-bg`, `--sticky-chrome-bg`, `--sticky-pin-active` inline from `src/constants/sticky-colors.ts` (six presets). Default yellow matches `:root` values below.
 
 ```css
 :root {

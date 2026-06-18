@@ -87,6 +87,7 @@ pub async fn open_note_window(
         width: geo.width,
         height: geo.height,
         always_on_top: geo.always_on_top,
+        color: geo.color.clone(),
     };
     window_storage::save_geometry(app, note_id, persisted)?;
 

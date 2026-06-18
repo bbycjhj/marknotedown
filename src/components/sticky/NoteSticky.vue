@@ -8,6 +8,7 @@ import { useNoteWindow } from '@/composables/useNoteWindow'
 import { useNoteTitle } from '@/composables/useNoteTitle'
 import { useWindowPin } from '@/composables/useWindowPin'
 import { useWindowGeometry } from '@/composables/useWindowGeometry'
+import { useNoteColor } from '@/composables/useNoteColor'
 import { deleteNote } from '@/lib/tauri/notes'
 import { isAppExiting } from '@/lib/tauri/windows'
 import { debounce } from '@/lib/debounce'
@@ -22,6 +23,7 @@ const { content, loading, error, load, onContentInput, flushSave } = useNoteWind
 )
 const { title } = useNoteTitle(content)
 const { pinned, togglePin } = useWindowPin(props.noteId)
+const { colorId, colorStyle, setColor } = useNoteColor(props.noteId)
 useWindowGeometry(props.noteId, pinned)
 const debouncedSetTitle = debounce(async (t: string) => {
   try {
@@ -131,11 +133,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="note-sticky">
+  <div class="note-sticky" :style="colorStyle">
     <StickyTitleBar
       :title="title"
       :pinned="pinned"
       :source-mode="sourceMode"
+      :color-id="colorId"
+      @update:color-id="setColor"
       @toggle-pin="togglePin"
       @close="requestClose(true)"
     />

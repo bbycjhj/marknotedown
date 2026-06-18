@@ -89,7 +89,8 @@ Platform notes:
   - `open_note_window(note_id, geometry?)` — create or focus existing
   - `close_note_window(note_id)` — close webview (after save flush)
   - `list_open_note_windows()` — optional, for sync
-  - `save_window_geometry(note_id, x, y, width, height, always_on_top?)` — persist on move/resize / pin toggle
+  - `save_window_geometry(note_id, geometry)` — persist on move/resize / pin toggle / color change
+  - `get_window_geometry(note_id)` → `Option<WindowGeometry>` — read saved geometry including `color`
 
 Register window event listeners in Rust or frontend for `Moved`, `Resized` → debounced geometry save.
 

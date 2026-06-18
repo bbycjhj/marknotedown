@@ -1,6 +1,7 @@
 import { ref, onMounted } from 'vue'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { saveWindowGeometry } from '@/lib/tauri/windows'
+import { mergeNoteColorIntoGeometry } from '@/lib/window-geometry-persist'
 import { readWindowGeometry } from '@/lib/window-geometry'
 
 export function useWindowPin(noteId: string) {
@@ -26,7 +27,10 @@ export function useWindowPin(noteId: string) {
   async function persistPin(alwaysOnTop: boolean) {
     try {
       const win = getCurrentWindow()
-      const geometry = await readWindowGeometry(win, alwaysOnTop)
+      const geometry = mergeNoteColorIntoGeometry(
+        noteId,
+        await readWindowGeometry(win, alwaysOnTop),
+      )
       await saveWindowGeometry(noteId, geometry)
     } catch {
       // geometry persist is best-effort

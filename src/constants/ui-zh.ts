@@ -12,6 +12,17 @@ export const UI_ZH = {
     pinAria: '置顶便签',
     unpinAria: '取消置顶',
     untitled: '未命名便签',
+    color: '便签颜色',
+    colorAria: '选择便签颜色',
+    colorPickerAria: '便签颜色选项',
+    colorNames: {
+      yellow: '黄色',
+      pink: '粉色',
+      green: '绿色',
+      blue: '蓝色',
+      purple: '紫色',
+      orange: '橙色',
+    },
   },
   editor: {
     placeholder: '输入 Markdown…',

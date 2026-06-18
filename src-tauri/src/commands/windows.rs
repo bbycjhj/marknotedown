@@ -25,3 +25,12 @@ pub fn save_window_geometry(
 pub fn note_window_closed(app: AppHandle, note_id: String) -> Result<(), WindowError> {
     window_storage::mark_closed(&app, &note_id)
 }
+
+#[tauri::command]
+pub fn get_window_geometry(
+    app: AppHandle,
+    note_id: String,
+) -> Result<Option<WindowGeometry>, WindowError> {
+    let state = window_storage::load(&app)?;
+    Ok(state.windows.get(&note_id).cloned())
+}

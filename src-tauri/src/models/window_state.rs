@@ -10,6 +10,8 @@ pub struct WindowGeometry {
     pub height: f64,
     #[serde(default)]
     pub always_on_top: bool,
+    #[serde(default)]
+    pub color: Option<String>,
 }
 
 impl Default for WindowGeometry {
@@ -20,6 +22,7 @@ impl Default for WindowGeometry {
             width: 320.0,
             height: 400.0,
             always_on_top: false,
+            color: None,
         }
     }
 }

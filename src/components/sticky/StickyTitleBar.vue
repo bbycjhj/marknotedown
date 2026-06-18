@@ -1,15 +1,19 @@
 <script setup lang="ts">
 import { UI_ZH } from '@/constants/ui-zh'
+import type { StickyColorId } from '@/constants/sticky-colors'
+import StickyColorPicker from '@/components/sticky/StickyColorPicker.vue'
 
 defineProps<{
   title: string
   pinned: boolean
   sourceMode?: boolean
+  colorId: StickyColorId
 }>()
 
 const emit = defineEmits<{
   togglePin: []
   close: []
+  'update:colorId': [value: StickyColorId]
 }>()
 </script>
 
@@ -19,6 +23,10 @@ const emit = defineEmits<{
       <span class="sticky-title-bar__title">{{ title }}</span>
       <span v-if="sourceMode" class="sticky-title-bar__mode">{{ UI_ZH.editor.sourceMode }}</span>
     </div>
+    <StickyColorPicker
+      :model-value="colorId"
+      @update:model-value="emit('update:colorId', $event)"
+    />
     <button
       type="button"
       class="sticky-title-bar__pin"

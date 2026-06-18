@@ -55,6 +55,7 @@ pub fn run() {
             commands::settings::save_settings,
             commands::windows::open_note_window,
             commands::windows::save_window_geometry,
+            commands::windows::get_window_geometry,
             commands::windows::note_window_closed,
         ])
         .build(tauri::generate_context!())
