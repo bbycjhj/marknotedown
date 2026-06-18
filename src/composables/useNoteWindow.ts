@@ -4,11 +4,17 @@ import { debounce } from '@/lib/debounce'
 import { UI_ZH } from '@/constants/ui-zh'
 import type { Note } from '@/types/note'
 
-export function useNoteWindow(noteId: string) {
+export type NoteContentReader = () => string
+
+export function useNoteWindow(noteId: string, readEditorContent?: NoteContentReader) {
   const content = ref('')
   const loading = ref(false)
   const error = ref<string | null>(null)
   const isDirty = ref(false)
+
+  function getBody(): string {
+    return readEditorContent?.() ?? content.value
+  }
 
   async function load() {
     loading.value = true
@@ -24,8 +30,9 @@ export function useNoteWindow(noteId: string) {
     }
   }
 
-  const debouncedSave = debounce(async (body: string) => {
+  const debouncedSave = debounce(async () => {
     try {
+      const body = getBody()
       const note: Note = { id: noteId, content: body }
       await saveNote(note)
       isDirty.value = false
@@ -35,17 +42,18 @@ export function useNoteWindow(noteId: string) {
     }
   }, 400)
 
-  function onContentInput(body: string) {
-    content.value = body
+  function onContentInput() {
     isDirty.value = true
-    debouncedSave(body)
+    debouncedSave()
   }
 
   async function flushSave() {
     debouncedSave.cancel()
     if (isDirty.value) {
+      const body = getBody()
       try {
-        await saveNote({ id: noteId, content: content.value })
+        await saveNote({ id: noteId, content: body })
+        content.value = body
         isDirty.value = false
       } catch {
         error.value = UI_ZH.error.saveNote

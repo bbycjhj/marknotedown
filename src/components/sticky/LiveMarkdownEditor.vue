@@ -20,7 +20,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  input: [value: string]
+  input: []
   sourceModeChange: [value: boolean]
 }>()
 
@@ -31,7 +31,14 @@ let view: EditorView | null = null
 let unlistenSettings: UnlistenFn | null = null
 let unlistenMenu: UnlistenFn | null = null
 let syncingExternal = false
+let externalContent = ''
 let markdownSettings: AppSettings['markdown'] | null = null
+
+function getContent(): string {
+  return view?.state.doc.toString() ?? ''
+}
+
+defineExpose({ getContent })
 
 function reconfigureMarkdown(sourceMode: boolean) {
   return markdownCompartment.reconfigure(
@@ -54,7 +61,7 @@ function createState(doc: string, markdown: AppSettings['markdown']) {
           emit('sourceModeChange', isMarkdownSourceMode(update.state))
         }
         if (!update.docChanged || syncingExternal) return
-        emit('input', update.state.doc.toString())
+        emit('input')
       }),
     ],
   })
@@ -69,6 +76,7 @@ onMounted(async () => {
   if (!containerRef.value) return
 
   const markdown = await loadSettings()
+  externalContent = props.content
   view = new EditorView({
     parent: containerRef.value,
     state: createState(props.content, markdown),
@@ -90,9 +98,13 @@ onMounted(async () => {
 watch(
   () => props.content,
   (value) => {
-    if (!view) return
-    const current = view.state.doc.toString()
-    if (value === current) return
+    if (!view || value === externalContent) return
+    // Skip when editor already matches (e.g. flushSave snapshot sync after typing).
+    if (view.state.doc.toString() === value) {
+      externalContent = value
+      return
+    }
+    externalContent = value
     syncingExternal = true
     view.dispatch({
       changes: { from: 0, to: view.state.doc.length, insert: value },

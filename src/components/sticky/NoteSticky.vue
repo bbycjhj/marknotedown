@@ -18,10 +18,22 @@ const props = defineProps<{
   noteId: string
 }>()
 
+const editorRef = ref<InstanceType<typeof LiveMarkdownEditor> | null>(null)
+
+function readEditorContent(): string {
+  return editorRef.value?.getContent() ?? content.value
+}
+
 const { content, loading, error, load, onContentInput, flushSave } = useNoteWindow(
   props.noteId,
+  readEditorContent,
 )
-const { title } = useNoteTitle(content)
+const { title, onContentChange, syncTitle } = useNoteTitle(readEditorContent)
+
+function handleContentInput() {
+  onContentInput()
+  onContentChange()
+}
 const { pinned, togglePin } = useWindowPin(props.noteId)
 const { colorId, colorStyle, setColor } = useNoteColor(props.noteId)
 useWindowGeometry(props.noteId, pinned)
@@ -44,7 +56,8 @@ let unlistenMenu: (() => void) | null = null
 let confirmResolver: ((confirmed: boolean) => void) | null = null
 
 function isEmptyNote(): boolean {
-  return content.value.trim().length === 0
+  const body = editorRef.value?.getContent() ?? content.value
+  return body.trim().length === 0
 }
 
 function askCloseConfirm(): Promise<boolean> {
@@ -102,6 +115,7 @@ function onCloseShortcut(event: KeyboardEvent) {
 
 onMounted(async () => {
   await load()
+  syncTitle()
   window.addEventListener('keydown', onCloseShortcut, { capture: true })
   unlistenMenu = await listenWindowMenuAction<string>((payload) => {
     dispatchNoteMenuAction(payload, {
@@ -147,8 +161,9 @@ onBeforeUnmount(() => {
     <p v-else-if="error" class="note-sticky__error">{{ error }}</p>
     <LiveMarkdownEditor
       v-else
+      ref="editorRef"
       :content="content"
-      @input="onContentInput"
+      @input="handleContentInput"
       @source-mode-change="sourceMode = $event"
     />
 

@@ -243,8 +243,11 @@ function buildDecorations(view: EditorView): DecorationSet {
   const taskListsEnabled = state.facet(markdownTaskListsFacet)
   const pending: PendingDeco[] = []
   const tree = syntaxTree(state)
+  const { from: vpFrom, to: vpTo } = view.viewport
 
   tree.iterate({
+    from: vpFrom,
+    to: vpTo,
     enter(node) {
       const { name, from, to } = node
       if (isActiveLine(state, from)) return
@@ -439,17 +442,30 @@ export function markdownLivePreview() {
   return ViewPlugin.fromClass(
     class {
       decorations: DecorationSet
+      private activeLineNumber = 0
 
       constructor(view: EditorView) {
+        this.activeLineNumber = view.state.doc.lineAt(
+          view.state.selection.main.head,
+        ).number
         this.decorations = buildDecorations(view)
+      }
+
+      private selectionLineChanged(update: ViewUpdate): boolean {
+        const lineNumber = update.state.doc.lineAt(
+          update.state.selection.main.head,
+        ).number
+        if (lineNumber === this.activeLineNumber) return false
+        this.activeLineNumber = lineNumber
+        return true
       }
 
       update(update: ViewUpdate) {
         if (
           update.docChanged ||
-          update.selectionSet ||
           update.viewportChanged ||
-          editModeEffectChanged(update)
+          editModeEffectChanged(update) ||
+          (update.selectionSet && this.selectionLineChanged(update))
         ) {
           this.decorations = buildDecorations(update.view)
         }
