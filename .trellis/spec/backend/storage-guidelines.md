@@ -91,6 +91,16 @@ Orphan handling: if `window-state.json` references missing `.md`, drop entry on 
 - **Create vs update**: `save_note` upserts by id
 - **Delete**: remove `{uuid}.md`; update `window-state.json` if present
 
+### `window-state.json` in-memory cache
+
+Rust keeps a process-wide **`WindowStateCache`** (`storage/window_state.rs`):
+
+- First `load` reads disk once; `mark_open`, `mark_closed`, `save_geometry`, `get_window_geometry` mutate memory
+- Disk writes are **debounced 500ms** — rapid geometry/color IPC merges into one `atomic_write`
+- **`flush`** on `RunEvent::Exit` — cancels pending debounce and writes immediately (pairs with frontend `useWindowGeometry` flush on unmount)
+
+Crash within the debounce window may lose the last geometry tweak; acceptable for MVP desktop use.
+
 ---
 
 ## Concurrency

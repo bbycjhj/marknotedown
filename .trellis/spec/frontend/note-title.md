@@ -18,14 +18,14 @@
 
 ## Parsing Rules
 
-Apply in **frontend composable** `useNoteTitle(content: Ref<string>)` (computed) or shared util `deriveTitle(markdown: string): string`:
+Apply in **`useNoteTitle(readContent)`** (debounced) or shared util **`deriveTitle(markdown: string)`**:
 
-1. Split content by `\n`
-2. Scan lines top-to-bottom:
-   - If line matches `/^#\s+(.+)$/`, return captured group trimmed
-   - Skip empty lines for fallback phase
+1. Scan lines top-to-bottom **without** allocating a full `split('\n')` array
+2. If line matches `/^#\s+(.+)$/`, return captured group trimmed
 3. If no H1 found: first non-empty line → trim → if length > 20, `slice(0, 20) + '…'`
 4. If still empty: return `UI_ZH.window.untitled` (`未命名便签`)
+
+`readContent` reads from CodeMirror during editing (`getContent()`); `content` ref is only synced on load/save flush.
 
 ### Examples
 
@@ -42,8 +42,9 @@ Only **single `#`** counts as title source — `##` / `###` are ignored for titl
 
 ## Update Timing
 
-- Recompute on every content change (computed) — title bar updates live while typing
-- Debounce **window.setTitle** (e.g. 300ms) to avoid OS thrashing — same debounce as title bar display is OK
+- **300ms** debounce on title derivation and title-bar display (`useNoteTitle`) — reads editor buffer, not stale Vue `content` ref
+- **300ms** debounce on `window.setTitle` in `NoteSticky` (aligned with title bar)
+- `syncTitle()` after note load — immediate, no debounce
 
 ---
 

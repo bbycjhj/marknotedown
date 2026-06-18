@@ -11,7 +11,8 @@
 | **Preview render** | **synchronous** (CM ViewPlugins) | `LiveMarkdownEditor` / `src/lib/codemirror/` |
 | **Auto-save note** | **400ms** | `useNoteWindow` → `save_note` |
 | **Window geometry** | **300ms** | `useWindowGeometry` → `save_window_state` |
-| **Window title update** | **300ms** | `useNoteTitle` → `setTitle` (optional, avoid OS thrashing) |
+| **Window title update** | **300ms** | `useNoteTitle` + `NoteSticky` → `setTitle` |
+| **Window state disk write** | **500ms** | Rust `WindowStateCache` — merges geometry/open-state IPC |
 | **Pin state persist** | **immediate** on toggle (single bool; cheap) |
 
 Preview and save use **separate timers** — fast preview does not trigger extra disk writes.

@@ -25,7 +25,7 @@ Each floating note window is isolated. State does not need to sync across Vue ro
 | State | Location | Example |
 |-------|----------|---------|
 | UI-only | Component `ref` | CodeMirror view instance, editor focus |
-| Note session | Composable | `useNoteWindow` — content buffer, save status |
+| Note session | Composable | `useNoteWindow` — load/save snapshot; **CodeMirror is edit source** during typing |
 | Window chrome | Composable | `useWindowPin`, `useWindowGeometry` |
 | Preview | `LiveMarkdownEditor` + `lib/codemirror/` | CM ViewPlugins — live decorations |
 | Persisted | Rust via Tauri | `.md` on disk, `window-state.json` |
@@ -36,7 +36,7 @@ Each floating note window is isolated. State does not need to sync across Vue ro
 
 ```
 useNoteWindow(noteId)     → load content, debounced save, delete
-useNoteTitle(content)     → derived title (computed)
+useNoteTitle(readContent) → derived title (300ms debounce from editor)
 LiveMarkdownEditor        → CodeMirror 6 + live preview plugins
 useWindowPin              → pin toggle + persist
 useWindowGeometry         → move/resize debounce → Rust
@@ -49,7 +49,7 @@ No `stores/` directory in MVP. Do **not** add Pinia at scaffold.
 ## Sync with Disk
 
 - **Source of truth**: Rust filesystem
-- **Editor buffer**: `ref` in `useNoteWindow`; debounced `save_note`
+- **Editor buffer**: CodeMirror doc in `LiveMarkdownEditor`; Vue `content` ref is a **load/save snapshot** only
 - **On window close**: flush pending save in composable `onBeforeUnmount`
 
 ---
@@ -58,8 +58,8 @@ No `stores/` directory in MVP. Do **not** add Pinia at scaffold.
 
 Use `computed` inside composables:
 
-- Preview HTML from markdown-it
-- Title from `deriveTitle(content)`
+- Live preview decorations from CodeMirror ViewPlugins (sync)
+- Title from `deriveTitle(readContent())` — editor buffer during typing
 - `isSaving`, `isDirty` flags
 
 ---

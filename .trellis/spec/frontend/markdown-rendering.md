@@ -1,6 +1,6 @@
 # Markdown Rendering
 
-> CodeMirror 6 conservative live preview; markdown-it retained for helpers only.
+> CodeMirror 6 conservative live preview; no markdown-it in runtime bundle.
 
 ---
 
@@ -34,9 +34,9 @@ EditorView
 
 ---
 
-## markdown-it
+## Export / print (future)
 
-`src/lib/markdown/index.ts` — factory kept for future export/print. **Not** used in live editor path.
+No `markdown-it` dependency in MVP bundle. Re-add when export/print needs server-style HTML rendering.
 
 ---
 
