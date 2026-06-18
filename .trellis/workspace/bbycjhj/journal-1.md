@@ -72,3 +72,38 @@
 ### Next Steps
 
 - None - task complete
+
+
+## Session 3: GFM 任务列表勾选框 live preview
+
+**Date**: 2026-06-18
+**Task**: GFM 任务列表勾选框 live preview
+**Branch**: `dev`
+
+### Summary
+
+在 live-preview 单插件内实现 GFM 任务列表 checkbox 渲染与点击切换；修复 TaskMarker AST 查找路径（ListItem→Task→TaskMarker）；删除遗留 task-widgets.ts；新增 markdownTaskListsFacet。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `7a5acd7` | (see git log) |
+| `f305d61` | (see git log) |
+| `548510b` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
