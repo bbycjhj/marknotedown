@@ -19,7 +19,7 @@ src/
 │   └── sticky/          # NoteSticky, StickyTitleBar, LiveMarkdownEditor
 ├── composables/         # useNoteWindow, useNoteTitle, useWindowPin, useWindowGeometry
 ├── lib/
-│   ├── codemirror/      # CM6 extensions: live-preview, task-widgets, theme
+│   ├── codemirror/      # CM6 extensions: facets, live-preview, theme
 │   ├── markdown/        # markdown-it helpers (typographer inline)
 │   ├── note-title.ts    # deriveTitle() pure function
 │   └── tauri/           # notes.ts, windows.ts

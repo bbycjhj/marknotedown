@@ -11,7 +11,7 @@
 | Input widget | **CodeMirror 6** (`EditorView`) |
 | Live preview | **One** `markdownLivePreview()` ViewPlugin |
 | Typographer in editor | **Off** — settings toggle kept for future export |
-| Task checkboxes | **Deferred** — `task-widgets.ts` not registered |
+| Task checkboxes | In `live-preview.ts` — `TaskMarker` → checkbox widget on inactive lines |
 
 ---
 
@@ -28,13 +28,14 @@
 | Line state | Behavior |
 |------------|----------|
 | **Active** (cursor on line) | Raw Markdown — no hide/replace |
-| **Inactive** | Hide inline marks; ATX heading styles; list marker → `•` / `1.` widget |
+| **Inactive** | Hide inline marks; ATX heading styles; list marker → `•` / `1.` widget; task item → checkbox |
 
 Guards:
 
 - **ATX headings only** — `SetextHeading*` ignored (avoids `text\n-` false positives)
 - **Closed inline** — bold/italic/strike only when open+close marks present
 - **Lists** — `ListMark` + space replaced by widget, not bare hide
+- **Task lists** — `ListMark` + `Task`/`TaskMarker` replaced by checkbox widget (GFM / `taskLists` on). `TaskMarker` is a child of `Task`, not `ListItem`.
 
 ---
 
@@ -45,7 +46,7 @@ history(), markdown({ extensions: taskLists ? [GFM] : [] }),
 stickyEditorTheme, markdownLivePreview(), placeholder(...), keymap(...)
 ```
 
-No `syntaxHighlighting`, no `typographer-preview`, no `task-widgets`.
+No `syntaxHighlighting`, no `typographer-preview`.
 
 ---
 

@@ -26,7 +26,7 @@ EditorView
 
 | Setting | Editor effect |
 |---------|---------------|
-| `taskLists: true` | GFM extensions in `markdown()` |
+| `taskLists: true` | GFM extensions; inactive task lines show clickable checkbox |
 | `taskLists: false` | CommonMark lists only |
 | `typographer` | No editor preview (reserved) |
 
@@ -49,6 +49,7 @@ No `v-html` in editor. List markers use `WidgetType` with `textContent` only.
 ## Verification
 
 - `- item` on inactive line → `• item`
+- `- [ ] todo` / `- [x] done` on inactive line → checkbox + text; click toggles `[ ]` ↔ `[x]`
 - `text` + Enter + `-` on active line → not bold/heading
 - `**bold**` off active line → bold without visible `**`
 - `**open` → no bold until closed
