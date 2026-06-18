@@ -46,7 +46,7 @@ function buildSharedCore(
   const mdExtensions = opts.taskLists ? [GFM] : []
 
   return [
-    history(),
+    history({ minDepth: 150, newGroupDelay: 500 }),
     markdown({
       base: markdownLanguage,
       extensions: mdExtensions,

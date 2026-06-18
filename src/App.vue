@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, defineAsyncComponent } from 'vue'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import NoteSticky from '@/components/sticky/NoteSticky.vue'
-import SettingsWindow from '@/components/settings/SettingsWindow.vue'
 import { UI_ZH } from '@/constants/ui-zh'
+
+const SettingsWindow = defineAsyncComponent(
+  () => import('@/components/settings/SettingsWindow.vue'),
+)
 
 const SETTINGS_LABEL = 'settings'
 
