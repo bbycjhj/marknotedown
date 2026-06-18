@@ -140,3 +140,36 @@ Added native format/paragraph menus with window-scoped menu-action dispatch, mar
 ### Next Steps
 
 - None - task complete
+
+
+## Session 5: 便签六种预设颜色切换
+
+**Date**: 2026-06-18
+**Task**: 便签六种预设颜色切换
+**Branch**: `dev`
+
+### Summary
+
+标题栏色块选择器切换六种便签颜色；颜色持久化到 window-state.json 的 WindowGeometry.color；新增 get_window_geometry 命令与 useNoteColor composable。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `c49569c` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
