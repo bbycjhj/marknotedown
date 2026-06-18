@@ -6,6 +6,7 @@ import { EditorState, Prec, type Extension } from '@codemirror/state'
 import { keymap, placeholder } from '@codemirror/view'
 import type { MarkdownSettings } from '@/types/settings'
 import { LIST_INDENT_SPACES, MARKDOWN_INDENT } from '@/lib/codemirror/constants'
+import { markdownTaskListsFacet } from '@/lib/codemirror/facets'
 import { markdownLivePreview } from '@/lib/codemirror/live-preview'
 import { stickyEditorTheme } from '@/lib/codemirror/sticky-theme'
 
@@ -22,8 +23,8 @@ export function buildMarkdownExtensions(
       extensions: mdExtensions,
     }),
     stickyEditorTheme,
+    markdownTaskListsFacet.of(opts.taskLists),
     markdownLivePreview(),
-    // task-widgets / typographer preview deferred — see prd.md approach A
     placeholder(placeholderText),
     Prec.highest(keymap.of([indentWithTab])),
     keymap.of([...defaultKeymap, ...historyKeymap]),

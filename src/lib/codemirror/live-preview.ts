@@ -14,6 +14,7 @@ import {
   LIST_DEPTH_PAD_EM,
   LIST_INDENT_SPACES,
 } from '@/lib/codemirror/constants'
+import { markdownTaskListsFacet } from '@/lib/codemirror/facets'
 
 const HIDE_MARK_NODES = new Set([
   'HeaderMark',
@@ -107,6 +108,41 @@ function listLinePadding(depth: number): string {
   return padEm > 0 ? `padding-left:${padEm}em` : ''
 }
 
+type TaskMarkerInfo = { from: number; to: number; checked: boolean }
+
+/** TaskMarker lives under Task, not ListItem. Fall back to source text for bare `- [ ]`. */
+function getListItemTaskMarker(
+  state: EditorState,
+  itemNode: SyntaxNode,
+  listMark: SyntaxNode,
+  taskListsEnabled: boolean,
+): TaskMarkerInfo | null {
+  if (!taskListsEnabled) return null
+
+  const task = itemNode.getChild('Task')
+  const astMarker = task?.getChild('TaskMarker')
+  if (astMarker) {
+    const marker = state.sliceDoc(astMarker.from, astMarker.to)
+    return {
+      from: astMarker.from,
+      to: astMarker.to,
+      checked: marker.includes('x') || marker.includes('X'),
+    }
+  }
+
+  const line = state.doc.lineAt(listMark.from)
+  const afterListMark = state.sliceDoc(listMark.to, line.to)
+  const match = /^\[([ xX])\]/.exec(afterListMark)
+  if (!match) return null
+
+  const from = listMark.to + match.index
+  return {
+    from,
+    to: from + match[0].length,
+    checked: match[1] !== ' ',
+  }
+}
+
 class ListMarkerWidget extends WidgetType {
   constructor(readonly label: string) {
     super()
@@ -121,6 +157,41 @@ class ListMarkerWidget extends WidgetType {
     span.textContent = this.label
     span.className = 'cm-md-list-marker'
     return span
+  }
+}
+
+class TaskCheckboxWidget extends WidgetType {
+  constructor(
+    readonly checked: boolean,
+    readonly taskMarkerFrom: number,
+  ) {
+    super()
+  }
+
+  eq(other: TaskCheckboxWidget) {
+    return (
+      other.checked === this.checked &&
+      other.taskMarkerFrom === this.taskMarkerFrom
+    )
+  }
+
+  toDOM(view: EditorView) {
+    const input = document.createElement('input')
+    input.type = 'checkbox'
+    input.checked = this.checked
+    input.className = 'cm-md-task-checkbox'
+    input.addEventListener('mousedown', (event) => event.preventDefault())
+    input.addEventListener('change', () => {
+      const line = view.state.doc.lineAt(this.taskMarkerFrom)
+      const bracketMatch = /\[[ xX]\]/.exec(line.text)
+      if (!bracketMatch) return
+      const from = line.from + bracketMatch.index + 1
+      const next = input.checked ? 'x' : ' '
+      view.dispatch({
+        changes: { from, to: from + 1, insert: next },
+      })
+    })
+    return input
   }
 }
 
@@ -162,6 +233,7 @@ function styleInlineEmphasis(
 
 function buildDecorations(view: EditorView): DecorationSet {
   const { state } = view
+  const taskListsEnabled = state.facet(markdownTaskListsFacet)
   const pending: PendingDeco[] = []
   const tree = syntaxTree(state)
 
@@ -269,9 +341,6 @@ function buildDecorations(view: EditorView): DecorationSet {
         if (!listMark || isActiveLine(state, listMark.from)) return
 
         const line = state.doc.lineAt(listMark.from)
-        const markText = state.sliceDoc(listMark.from, listMark.to)
-        const hideEnd = hideSpaceAfter(state, listMark.to)
-        const label = listMarkerLabel(node.node, markText)
         const depth = effectiveListDepth(state, listMark.from, node.node)
         const padStyle = listLinePadding(depth)
 
@@ -290,6 +359,29 @@ function buildDecorations(view: EditorView): DecorationSet {
             pushHide(pending, line.from, listMark.from)
           }
         }
+
+        const taskMarker = getListItemTaskMarker(
+          state,
+          node.node,
+          listMark,
+          taskListsEnabled,
+        )
+        if (taskMarker) {
+          const replaceEnd = hideSpaceAfter(state, taskMarker.to)
+          pending.push({
+            from: listMark.from,
+            to: replaceEnd,
+            value: Decoration.replace({
+              widget: new TaskCheckboxWidget(taskMarker.checked, taskMarker.from),
+              inclusive: false,
+            }),
+          })
+          return
+        }
+
+        const markText = state.sliceDoc(listMark.from, listMark.to)
+        const hideEnd = hideSpaceAfter(state, listMark.to)
+        const label = listMarkerLabel(node.node, markText)
 
         pending.push({
           from: listMark.from,

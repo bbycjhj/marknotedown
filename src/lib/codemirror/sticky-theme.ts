@@ -82,6 +82,12 @@ export const stickyEditorTheme = EditorView.theme(
     '.cm-md-list-line': {
       listStyle: 'none',
     },
+    '.cm-md-task-checkbox': {
+      margin: '0 0.35em 0 0',
+      accentColor: 'var(--sticky-pin-active, #e6a817)',
+      verticalAlign: 'middle',
+      cursor: 'pointer',
+    },
   },
   { dark: false },
 )
