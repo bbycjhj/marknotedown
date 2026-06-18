@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "方案 A 单一插件约束与 task checkbox 行为"}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "GFM taskLists 设置与 preview pipeline"}
+{"file": ".trellis/tasks/archive/2026-06/06-17-codemirror-preview-stabilize/research/codemirror-bugs.md", "reason": "TaskMarker 双重 decoration 冲突，合并实现时避免"}

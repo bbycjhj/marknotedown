@@ -1,0 +1,3 @@
+{"_example": "Fill with {\"file\": \"<path>\", \"reason\": \"<why>\"}. Put spec/research files only — no code paths. Run `python3 .trellis/scripts/get_context.py --mode packages` to list available specs. Delete this line once real entries are added."}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "验收：移除 deferred、确认单一插件"}
+{"file": ".trellis/tasks/archive/2026-06/06-17-codemirror-preview-stabilize/research/codemirror-bugs.md", "reason": "验收：无 TaskMarker decoration 冲突"}
