@@ -6,6 +6,12 @@ import { EditorView } from '@codemirror/view'
 import { getSettings } from '@/lib/tauri/settings'
 import { buildMarkdownExtensions } from '@/lib/codemirror/extensions'
 import { dispatchMarkdownMenuAction, listenWindowMenuAction } from '@/lib/menu-action'
+import {
+  editModeEffectChanged,
+  isMarkdownSourceMode,
+  markdownEditMode,
+} from '@/lib/codemirror/edit-mode'
+import { modeCompartmentReconfigure } from '@/lib/codemirror/facets'
 import { UI_ZH } from '@/constants/ui-zh'
 import type { AppSettings } from '@/types/settings'
 
@@ -15,6 +21,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   input: [value: string]
+  sourceModeChange: [value: boolean]
 }>()
 
 const containerRef = ref<HTMLElement | null>(null)
@@ -24,13 +31,28 @@ let view: EditorView | null = null
 let unlistenSettings: UnlistenFn | null = null
 let unlistenMenu: UnlistenFn | null = null
 let syncingExternal = false
+let markdownSettings: AppSettings['markdown'] | null = null
+
+function reconfigureMarkdown(sourceMode: boolean) {
+  return markdownCompartment.reconfigure(
+    buildMarkdownExtensions(markdownSettings!, UI_ZH.editor.placeholder, sourceMode),
+  )
+}
 
 function createState(doc: string, markdown: AppSettings['markdown']) {
+  markdownSettings = markdown
   return EditorState.create({
     doc,
     extensions: [
-      markdownCompartment.of(buildMarkdownExtensions(markdown, UI_ZH.editor.placeholder)),
+      markdownEditMode(),
+      modeCompartmentReconfigure.of((sourceMode) => reconfigureMarkdown(sourceMode)),
+      markdownCompartment.of(
+        buildMarkdownExtensions(markdown, UI_ZH.editor.placeholder, false),
+      ),
       EditorView.updateListener.of((update) => {
+        if (editModeEffectChanged(update)) {
+          emit('sourceModeChange', isMarkdownSourceMode(update.state))
+        }
         if (!update.docChanged || syncingExternal) return
         emit('input', update.state.doc.toString())
       }),
@@ -54,10 +76,9 @@ onMounted(async () => {
 
   unlistenSettings = await listen<AppSettings>('settings-changed', (event) => {
     if (!view) return
+    markdownSettings = event.payload.markdown
     view.dispatch({
-      effects: markdownCompartment.reconfigure(
-        buildMarkdownExtensions(event.payload.markdown, UI_ZH.editor.placeholder),
-      ),
+      effects: reconfigureMarkdown(isMarkdownSourceMode(view.state)),
     })
   })
 

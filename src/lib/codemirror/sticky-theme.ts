@@ -93,6 +93,12 @@ export const stickyEditorTheme = EditorView.theme(
       verticalAlign: 'middle',
       cursor: 'pointer',
     },
+    '&[data-source-mode="true"]': {
+      fontFamily:
+        'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
+      fontSize: '14px',
+      lineHeight: '1.55',
+    },
   },
   { dark: false },
 )

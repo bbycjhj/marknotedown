@@ -16,6 +16,7 @@ export const UI_ZH = {
   editor: {
     placeholder: '输入 Markdown…',
     aria: '便签内容',
+    sourceMode: 'source mode',
   },
   note: {
     closeConfirm: '关闭并删除这条便签吗？此操作无法撤销。',

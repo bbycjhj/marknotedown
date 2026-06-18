@@ -34,6 +34,7 @@ const debouncedSetTitle = debounce(async (t: string) => {
 watch(title, (t) => debouncedSetTitle(t), { immediate: true })
 
 const showCloseConfirm = ref(false)
+const sourceMode = ref(false)
 
 let closing = false
 let unlistenClose: (() => void) | null = null
@@ -134,12 +135,18 @@ onBeforeUnmount(() => {
     <StickyTitleBar
       :title="title"
       :pinned="pinned"
+      :source-mode="sourceMode"
       @toggle-pin="togglePin"
       @close="requestClose(true)"
     />
     <div v-if="loading" class="note-sticky__status">{{ UI_ZH.common.loading }}</div>
     <p v-else-if="error" class="note-sticky__error">{{ error }}</p>
-    <LiveMarkdownEditor v-else :content="content" @input="onContentInput" />
+    <LiveMarkdownEditor
+      v-else
+      :content="content"
+      @input="onContentInput"
+      @source-mode-change="sourceMode = $event"
+    />
 
     <div
       v-if="showCloseConfirm"

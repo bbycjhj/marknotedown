@@ -14,7 +14,11 @@ import {
   LIST_DEPTH_PAD_EM,
   LIST_INDENT_SPACES,
 } from '@/lib/codemirror/constants'
-import { isMarkdownEditMode, editModeEffectChanged } from '@/lib/codemirror/edit-mode'
+import {
+  editModeEffectChanged,
+  isMarkdownEditMode,
+  isMarkdownSourceMode,
+} from '@/lib/codemirror/edit-mode'
 import { markdownTaskListsFacet } from '@/lib/codemirror/facets'
 
 const HIDE_MARK_NODES = new Set([
@@ -235,6 +239,7 @@ function styleInlineEmphasis(
 
 function buildDecorations(view: EditorView): DecorationSet {
   const { state } = view
+  if (isMarkdownSourceMode(state)) return Decoration.none
   const taskListsEnabled = state.facet(markdownTaskListsFacet)
   const pending: PendingDeco[] = []
   const tree = syntaxTree(state)

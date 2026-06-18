@@ -4,6 +4,7 @@ import { UI_ZH } from '@/constants/ui-zh'
 defineProps<{
   title: string
   pinned: boolean
+  sourceMode?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -16,6 +17,7 @@ const emit = defineEmits<{
   <header class="sticky-title-bar">
     <div class="sticky-title-bar__drag" data-tauri-drag-region>
       <span class="sticky-title-bar__title">{{ title }}</span>
+      <span v-if="sourceMode" class="sticky-title-bar__mode">{{ UI_ZH.editor.sourceMode }}</span>
     </div>
     <button
       type="button"
@@ -62,6 +64,7 @@ const emit = defineEmits<{
   height: 100%;
   display: flex;
   align-items: center;
+  gap: 8px;
   padding: 0 8px;
   cursor: default;
   -webkit-app-region: drag;
@@ -69,12 +72,23 @@ const emit = defineEmits<{
 }
 
 .sticky-title-bar__title {
+  flex: 1;
+  min-width: 0;
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--sticky-text);
+}
+
+.sticky-title-bar__mode {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--sticky-text);
+  opacity: 0.55;
 }
 
 .sticky-title-bar__pin,
