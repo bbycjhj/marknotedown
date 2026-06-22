@@ -26,6 +26,7 @@ export const UI_ZH = {
   },
   editor: {
     placeholder: '输入 Markdown…',
+    linkPlaceholder: '粘贴或输入链接…',
     aria: '便签内容',
     sourceMode: 'source mode',
   },

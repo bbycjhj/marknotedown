@@ -7,7 +7,6 @@ import {
   paragraphSchema,
   toggleEmphasisCommand,
   toggleInlineCodeCommand,
-  toggleLinkCommand,
   toggleStrongCommand,
   turnIntoTextCommand,
   wrapInBlockquoteCommand,
@@ -15,6 +14,7 @@ import {
   wrapInHeadingCommand,
   wrapInOrderedListCommand,
 } from '@milkdown/kit/preset/commonmark'
+import { toggleLinkCommand as openLinkTooltipCommand } from '@milkdown/kit/component/link-tooltip'
 import { toggleStrikethroughCommand } from '@milkdown/kit/preset/gfm'
 import { callCommand } from '@milkdown/kit/utils'
 import { TextSelection } from '@milkdown/kit/prose/state'
@@ -115,7 +115,7 @@ const MENU_RUNNERS: Record<MarkdownMenuActionId, MenuRunner> = {
   fmt_italic: (ctx) => callCommand(toggleEmphasisCommand.key)(ctx),
   fmt_code: (ctx) => callCommand(toggleInlineCodeCommand.key)(ctx),
   fmt_strike: (ctx) => callCommand(toggleStrikethroughCommand.key)(ctx),
-  fmt_link: (ctx) => callCommand(toggleLinkCommand.key, { href: 'url' })(ctx),
+  fmt_link: (ctx) => callCommand(openLinkTooltipCommand.key)(ctx),
   para_h1: (ctx) => callCommand(wrapInHeadingCommand.key, 1)(ctx),
   para_h2: (ctx) => callCommand(wrapInHeadingCommand.key, 2)(ctx),
   para_h3: (ctx) => callCommand(wrapInHeadingCommand.key, 3)(ctx),

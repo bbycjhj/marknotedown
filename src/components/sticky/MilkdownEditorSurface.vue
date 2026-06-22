@@ -6,6 +6,7 @@ import '@milkdown/crepe/theme/common/style.css'
 import '@milkdown/crepe/theme/frame.css'
 import '@/lib/milkdown/crepe-sticky-theme.css'
 import { buildStickyCrepeConfig } from '@/lib/milkdown/crepe-config'
+import { linkMarkdownInputRule } from '@/lib/milkdown/link-input-rule'
 import {
   dispatchMilkdownMenuAction,
   type MilkdownMenuOptions,
@@ -25,8 +26,12 @@ const crepeRef = shallowRef<Crepe | null>(null)
 
 useEditor((root) => {
   const crepe = new Crepe(
-    buildStickyCrepeConfig(root, props.content, UI_ZH.editor.placeholder),
+    buildStickyCrepeConfig(root, props.content, {
+      placeholder: UI_ZH.editor.placeholder,
+      linkPlaceholder: UI_ZH.editor.linkPlaceholder,
+    }),
   )
+  crepe.editor.use(linkMarkdownInputRule)
   crepe.on((listener) => {
     listener.markdownUpdated((_ctx, markdown, prevMarkdown) => {
       if (markdown === prevMarkdown) return

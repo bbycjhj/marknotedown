@@ -1,10 +1,15 @@
 import { CrepeFeature, type CrepeConfig } from '@milkdown/crepe'
 
+export interface StickyCrepeOptions {
+  placeholder: string
+  linkPlaceholder: string
+}
+
 /** Minimal Crepe feature set for sticky-note editing (no toolbar / AI / tables). */
 export function buildStickyCrepeConfig(
   root: HTMLElement,
   defaultValue: string,
-  placeholder: string,
+  options: StickyCrepeOptions,
 ): CrepeConfig {
   return {
     root,
@@ -20,8 +25,14 @@ export function buildStickyCrepeConfig(
     },
     featureConfigs: {
       [CrepeFeature.Placeholder]: {
-        text: placeholder,
+        text: options.placeholder,
         mode: 'doc',
+      },
+      [CrepeFeature.LinkTooltip]: {
+        inputPlaceholder: options.linkPlaceholder,
+        onCopyLink: (link) => {
+          void navigator.clipboard?.writeText(link)
+        },
       },
     },
   }
