@@ -5,8 +5,6 @@ use tauri::{
     AppHandle,
 };
 
-use crate::app_menu;
-
 pub fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let new_note = MenuItem::with_id(app, "new_note", "新建便签", true, None::<&str>)?;
     let settings = MenuItem::with_id(app, "settings", "设置…", true, None::<&str>)?;
@@ -15,13 +13,13 @@ pub fn setup_tray(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
 
     let tray_icon = Image::from_bytes(include_bytes!("../icons/tray-icon.png"))?;
 
+    // Menu clicks are handled by `app.on_menu_event` in lib.rs. Do not register a tray
+    // handler here — Tauri pushes both into the same global listener list, so each action
+    // would run twice (e.g. Cmd+N creating two note windows).
     let _tray = TrayIconBuilder::new()
         .icon(tray_icon)
         .icon_as_template(true)
         .menu(&menu)
-        .on_menu_event(|app, event| {
-            app_menu::handle_menu_event(app, event.id.as_ref());
-        })
         .build(app)?;
 
     Ok(())
