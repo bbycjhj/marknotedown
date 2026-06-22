@@ -37,12 +37,18 @@ pub fn run() {
             Ok(())
         })
         .on_window_event(|window, event| {
-            if let tauri::WindowEvent::CloseRequested { .. } = event {
-                let label = window.label().to_string();
-                if label != windows::SETTINGS_WINDOW_LABEL {
-                    let app = window.app_handle().clone();
-                    let _ = storage::window_state::mark_closed(&app, &label);
+            match event {
+                tauri::WindowEvent::Focused(true) => {
+                    app_state::set_last_note_menu_target(window.app_handle(), window.label());
                 }
+                tauri::WindowEvent::CloseRequested { .. } => {
+                    let label = window.label().to_string();
+                    if label != windows::SETTINGS_WINDOW_LABEL {
+                        let app = window.app_handle().clone();
+                        let _ = storage::window_state::mark_closed(&app, &label);
+                    }
+                }
+                _ => {}
             }
         })
         .invoke_handler(tauri::generate_handler![

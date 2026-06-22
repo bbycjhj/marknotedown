@@ -16,7 +16,7 @@ The UI lives in `src/`, built with Vue 3 Composition API and TypeScript. Feature
 src/
 ├── assets/
 ├── components/
-│   └── sticky/          # NoteSticky, StickyTitleBar, LiveMarkdownEditor
+│   └── sticky/          # NoteSticky, StickyTitleBar, MilkdownEditor
 ├── composables/         # useNoteWindow, useNoteTitle, useWindowPin, useWindowGeometry, useNoteColor
 ├── lib/
 │   ├── codemirror/      # CM6 extensions: facets, live-preview, theme

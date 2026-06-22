@@ -1,6 +1,6 @@
-# Live Markdown Editor
+# Milkdown Editor (Crepe)
 
-> CodeMirror 6 with conservative single-plugin live preview (方案 A).
+> Milkdown Crepe + `@milkdown/vue` replaces the former CodeMirror live-preview stack.
 
 ---
 
@@ -8,85 +8,63 @@
 
 | Aspect | Choice |
 |--------|------|
-| Input widget | **CodeMirror 6** (`EditorView`) |
-| Live preview | **One** `markdownLivePreview()` ViewPlugin |
+| Input widget | **Milkdown Crepe** (`@milkdown/crepe` + `@milkdown/vue`) |
+| Rendering | ProseMirror WYSIWYG (built into Crepe) |
 | Typographer in editor | **Off** — settings toggle kept for future export |
-| Task checkboxes | In `live-preview.ts` — `TaskMarker` → checkbox widget on inactive lines |
+| Source mode Cmd+/ | **Deferred** — removed with CM stack; revisit Dual mode post-MVP |
+| Task lists | GFM via Crepe; `taskLists` setting remounts editor |
 
 ---
 
-## Component
+## Components
 
-**`LiveMarkdownEditor.vue`** — props `content`, emit `@input`.
+| File | Role |
+|------|------|
+| `MilkdownEditor.vue` | `MilkdownProvider`, settings/menu listeners, external content sync |
+| `MilkdownEditorSurface.vue` | `useEditor` + Crepe instance, `getContent()` / `dispatchMenuAction()` |
+| `src/lib/milkdown/crepe-config.ts` | Minimal Crepe features (no toolbar / AI / tables) |
+| `src/lib/milkdown/crepe-sticky-theme.css` | Sticky color token overrides |
+| `src/lib/milkdown/menu-commands.ts` | `menu-action` id → Milkdown preset commands |
 
-`EditorView` mounts on `onMounted`; `Compartment` reconfigures on `settings-changed` (GFM / taskLists parser only).
-
----
-
-## Live Preview Rules
-
-| Line state | Behavior |
-|------------|----------|
-| **Active** (cursor on line) | Raw Markdown — no hide/replace |
-| **Inactive** | Hide inline marks; ATX heading styles; list marker → `•` / `1.` widget; task item → checkbox |
-
-Guards:
-
-- **ATX headings only** — `SetextHeading*` ignored (avoids `text\n-` false positives)
-- **Closed inline** — bold/italic/strike only when open+close marks present
-- **Lists** — `ListMark` + space replaced by widget, not bare hide
-- **Task lists** — `ListMark` + `Task`/`TaskMarker` replaced by checkbox widget (GFM / `taskLists` on). `TaskMarker` is a child of `Task`, not `ListItem`.
-
----
-
-## Extensions (`extensions.ts`)
+**Contract** (unchanged from `LiveMarkdownEditor`):
 
 ```typescript
-history(), markdown({ extensions: taskLists ? [GFM] : [] }),
-stickyEditorTheme, markdownLivePreview(), placeholder(...), keymap(...)
+getContent(): string   // crepe.getMarkdown()
+@input                  // on markdownUpdated
+:content                // prop; remount on external sync via :key
 ```
-
-No `syntaxHighlighting`, no `typographer-preview`.
 
 ---
 
-## Menu Commands & Keymap
+## Menu bridge
 
-Format and paragraph commands live in `markdown-commands.ts`. The Rust app menu (`app_menu.rs`) emits `menu-action` ids (`fmt_*`, `para_*`); `LiveMarkdownEditor.vue` calls `runMarkdownCommand(view, id)` which enters edit mode and dispatches the matching CodeMirror `Command`.
+Rust `app_menu.rs` emits `menu-action` to the focused note window. `MilkdownEditor` listens for markdown ids; `NoteSticky` handles `close-note` / `toggle-pin`.
 
-Keymap registered at `Prec.high` in `extensions.ts` (Tab indent stays at `Prec.highest`):
+`close_note` / `toggle_pin` menu events are dispatched **synchronously** in Rust (same as `fmt_*`) to avoid macOS menu focus races.
 
-| Action | Key | Menu id |
-|--------|-----|---------|
-| Bold | Mod-b | `fmt_bold` |
-| Italic | Mod-i | `fmt_italic` |
-| Inline code | Mod-\` | `fmt_code` |
-| Strikethrough | Mod-Shift-\` | `fmt_strike` |
-| Link | Mod-k | `fmt_link` |
-| Heading 1–6 | Mod-1 … Mod-6 | `para_h1` … `para_h6` |
-| Paragraph | Mod-0 | `para_paragraph` |
-| Promote heading | Mod-= | `para_promote` |
-| Demote heading | Mod-- | `para_demote` |
-| Blockquote | Alt-Mod-q | `para_quote` |
-| Ordered list | Alt-Mod-o | `para_ordered` |
-| Bullet list | Alt-Mod-u | `para_bullet` |
-| Task list | Alt-Mod-x | `para_task` |
-| Code block | Alt-Mod-c | `para_codeblock` |
-| Horizontal rule | Alt-Mod-- | `para_hr` |
+Format/paragraph ids map via `dispatchMilkdownMenuAction` → `@milkdown/kit/preset/commonmark` + `preset/gfm` commands.
 
-`para_task` degrades to bullet list when `markdownTaskListsFacet` is false.
+---
+
+## Keyboard
+
+| Action | Key | Notes |
+|--------|-----|-------|
+| Close note | Cmd/Ctrl+W | Capture-phase `keydown` in `NoteSticky` + menu accelerator |
+| Bold / italic / … | Same as menu | Handled by Crepe / ProseMirror keymaps |
 
 ---
 
 ## Anti-Patterns
 
-- Multiple decoration ViewPlugins stacking replaces
-- `Decoration.replace` on whole `Text` nodes (typographer) — causes double cursor
-- Styling `SetextHeading` from incomplete parse
+- Re-introducing a hand-rolled Decoration layer on top of Crepe
+- Using `listen()` globally for `menu-action` (breaks multi-window isolation)
+- Async Rust dispatch for `close_note` (loses target window on macOS)
 
 ---
 
 ## Related
 
 - [Markdown Rendering](./markdown-rendering.md)
+- [Note Title](./note-title.md)
 - [Timing](./timing.md)

@@ -13,8 +13,8 @@
 | [Directory Structure](./directory-structure.md) | Folders under `src/` |
 | [Component Guidelines](./component-guidelines.md) | SFC patterns, props, styling |
 | [Composables Guidelines](./composables-guidelines.md) | Shared Vue logic (`use*` functions) |
-| [Markdown Rendering](./markdown-rendering.md) | markdown-it factory, plugins, HTML safety (T6/T8) |
-| [Live Markdown Editor](./live-markdown-editor.md) | CodeMirror 6 live preview (T7) |
+| [Markdown Rendering](./markdown-rendering.md) | Milkdown Crepe WYSIWYG, plugins (T6/T8) |
+| [Live Markdown Editor](./live-markdown-editor.md) | MilkdownEditor + menu bridge (T7) |
 | [Localization](./localization.md) | Chinese UI copy (MVP) |
 | [Note Title](./note-title.md) | Derived title from `# heading` / first line |
 | [Visual Theme](./visual-theme.md) | Yellow sticky colors and CSS tokens |

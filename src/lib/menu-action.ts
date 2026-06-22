@@ -1,11 +1,10 @@
 import type { UnlistenFn } from '@tauri-apps/api/event'
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import type { EditorView } from '@codemirror/view'
 import {
   isMarkdownMenuAction,
-  runMarkdownCommand,
+  MARKDOWN_MENU_ACTIONS,
   type MarkdownMenuActionId,
-} from '@/lib/codemirror/markdown-commands'
+} from '@/lib/milkdown/markdown-menu-ids'
 
 export const MENU_ACTION_EVENT = 'menu-action' as const
 
@@ -30,15 +29,6 @@ export async function listenWindowMenuAction<T>(
   })
 }
 
-/** Run a markdown format/paragraph command on this window's editor. */
-export function dispatchMarkdownMenuAction(
-  view: EditorView | null,
-  payload: string,
-): boolean {
-  if (!view || !isMarkdownMenuAction(payload)) return false
-  return runMarkdownCommand(view, payload)
-}
-
 export function dispatchNoteMenuAction(
   payload: string,
   handlers: {
@@ -57,28 +47,7 @@ export function dispatchNoteMenuAction(
   return false
 }
 
+export { isMarkdownMenuAction, MARKDOWN_MENU_ACTIONS, type MarkdownMenuActionId }
+
 /** Must stay in sync with `src-tauri/src/app_menu.rs` menu item ids. */
-export const RUST_MARKDOWN_MENU_IDS: readonly MarkdownMenuActionId[] = [
-  'fmt_bold',
-  'fmt_italic',
-  'fmt_code',
-  'fmt_strike',
-  'fmt_link',
-  'para_h1',
-  'para_h2',
-  'para_h3',
-  'para_h4',
-  'para_h5',
-  'para_h6',
-  'para_paragraph',
-  'para_promote',
-  'para_demote',
-  'para_quote',
-  'para_ordered',
-  'para_bullet',
-  'para_task',
-  'para_codeblock',
-  'para_hr',
-  'para_insert_above',
-  'para_insert_below',
-] as const
+export const RUST_MARKDOWN_MENU_IDS: readonly MarkdownMenuActionId[] = MARKDOWN_MENU_ACTIONS

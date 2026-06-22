@@ -86,7 +86,7 @@ export function useNoteWindow(noteId: string) {
 - Composables may call other composables sparingly — avoid deep chains
 - Return refs/readonly refs and methods; don't return huge opaque objects
 - Auto-save: debounce **`400ms`** in `useNoteWindow` (T9) — not per keystroke IPC
-- Preview: CodeMirror ViewPlugins in `LiveMarkdownEditor` — synchronous; no separate debounce
+- Preview: Milkdown Crepe in `MilkdownEditor` — synchronous ProseMirror render; no separate debounce
 - Cleanup: `onUnmounted` / `onBeforeUnmount` for timers; flush save on window close
 
 ---

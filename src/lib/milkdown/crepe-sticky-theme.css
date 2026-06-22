@@ -1,0 +1,59 @@
+/**
+ * Map Crepe frame theme tokens to sticky note CSS variables.
+ * Import after `@milkdown/crepe/theme/frame.css` inside the note window.
+ */
+.milkdown-surface .milkdown {
+  min-height: 100%;
+  height: auto;
+  --crepe-color-background: transparent;
+  --crepe-color-on-background: var(--sticky-text);
+  --crepe-color-surface: color-mix(in srgb, var(--sticky-chrome-bg) 70%, var(--sticky-bg));
+  --crepe-color-surface-low: var(--sticky-chrome-bg);
+  --crepe-color-on-surface: var(--sticky-text);
+  --crepe-color-on-surface-variant: color-mix(in srgb, var(--sticky-text) 70%, transparent);
+  --crepe-color-outline: color-mix(in srgb, var(--sticky-text) 25%, transparent);
+  --crepe-color-primary: var(--sticky-text);
+  --crepe-color-secondary: var(--sticky-chrome-bg);
+  --crepe-color-on-secondary: var(--sticky-text);
+  --crepe-color-selected: color-mix(in srgb, var(--sticky-pin-active) 25%, transparent);
+  --crepe-color-hover: rgba(0, 0, 0, 0.06);
+  --crepe-color-inline-area: color-mix(in srgb, var(--sticky-chrome-bg) 50%, var(--sticky-bg));
+  background: transparent;
+  color: var(--sticky-text);
+}
+
+.milkdown-surface .milkdown .ProseMirror {
+  min-height: 100%;
+  height: auto;
+  padding: 12px !important;
+  outline: none;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--sticky-text);
+  background: transparent;
+}
+
+.milkdown-surface .milkdown .ProseMirror p.is-editor-empty:first-child::before {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.milkdown-surface .milkdown .ProseMirror blockquote {
+  border-left-color: color-mix(in srgb, var(--sticky-text) 20%, transparent);
+  color: color-mix(in srgb, var(--sticky-text) 80%, transparent);
+}
+
+.milkdown-surface .milkdown .ProseMirror a {
+  color: #1565c0;
+}
+
+.milkdown-surface .milkdown .ProseMirror code {
+  background: color-mix(in srgb, var(--sticky-text) 8%, transparent);
+}
+
+.milkdown-surface .milkdown .milkdown-code-block {
+  background: color-mix(in srgb, var(--sticky-text) 6%, var(--sticky-bg));
+}
+
+.milkdown-surface .milkdown .ProseMirror input[type='checkbox'] {
+  accent-color: var(--sticky-pin-active);
+}

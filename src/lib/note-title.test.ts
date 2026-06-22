@@ -27,4 +27,25 @@ describe('deriveTitle', () => {
   it('scans line-by-line without requiring trailing newline', () => {
     expect(deriveTitle('# Title')).toBe('Title')
   })
+
+  it('strips inline markdown from fallback lines (milkdown serialization)', () => {
+    expect(deriveTitle('**bold**')).toBe('bold')
+    expect(deriveTitle('*italic*')).toBe('italic')
+    expect(deriveTitle('`code`')).toBe('code')
+  })
+
+  it('strips list markers from fallback lines', () => {
+    expect(deriveTitle('- milk')).toBe('milk')
+    expect(deriveTitle('1. first')).toBe('first')
+    expect(deriveTitle('- [ ] todo')).toBe('todo')
+  })
+
+  it('strips inline markdown from H1', () => {
+    expect(deriveTitle('# **购物清单**')).toBe('购物清单')
+  })
+
+  it('ignores milkdown hard-break html as empty content', () => {
+    expect(deriveTitle('<br />')).toBe(UI_ZH.window.untitled)
+    expect(deriveTitle('<br />\n')).toBe(UI_ZH.window.untitled)
+  })
 })

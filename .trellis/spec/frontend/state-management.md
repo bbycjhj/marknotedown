@@ -24,10 +24,10 @@ Each floating note window is isolated. State does not need to sync across Vue ro
 
 | State | Location | Example |
 |-------|----------|---------|
-| UI-only | Component `ref` | CodeMirror view instance, editor focus |
-| Note session | Composable | `useNoteWindow` — load/save snapshot; **CodeMirror is edit source** during typing |
+| UI-only | Component `ref` | Milkdown editor instance, confirm dialog |
+| Note session | Composable | `useNoteWindow` — load/save snapshot; **Milkdown is edit source** during typing |
 | Window chrome | Composable | `useWindowPin`, `useWindowGeometry` |
-| Preview | `LiveMarkdownEditor` + `lib/codemirror/` | CM ViewPlugins — live decorations |
+| Editor | `MilkdownEditor` + `src/lib/milkdown/` | Crepe WYSIWYG |
 | Persisted | Rust via Tauri | `.md` on disk, `window-state.json` |
 
 ---
@@ -37,7 +37,7 @@ Each floating note window is isolated. State does not need to sync across Vue ro
 ```
 useNoteWindow(noteId)     → load content, debounced save, delete
 useNoteTitle(readContent) → derived title (300ms debounce from editor)
-LiveMarkdownEditor        → CodeMirror 6 + live preview plugins
+MilkdownEditor          → Crepe + menu bridge
 useWindowPin              → pin toggle + persist
 useWindowGeometry         → move/resize debounce → Rust
 ```
@@ -49,7 +49,7 @@ No `stores/` directory in MVP. Do **not** add Pinia at scaffold.
 ## Sync with Disk
 
 - **Source of truth**: Rust filesystem
-- **Editor buffer**: CodeMirror doc in `LiveMarkdownEditor`; Vue `content` ref is a **load/save snapshot** only
+- **Editor buffer**: Milkdown `getMarkdown()` in `MilkdownEditor`; Vue `content` ref is a **load/save snapshot** only
 - **On window close**: flush pending save in composable `onBeforeUnmount`
 
 ---

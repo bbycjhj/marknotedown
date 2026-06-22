@@ -18,37 +18,80 @@ function isAtxHeading(line: string): boolean {
   return /^#{1,6}(\s|$)/.test(line)
 }
 
-export function deriveTitle(markdown: string): string {
+/** Milkdown may serialize hard breaks / empty paragraphs as HTML in markdown output. */
+function normalizeMarkdownForTitle(markdown: string): string {
+  return markdown.replace(/<br\s*\/?>/gi, '\n')
+}
+
+function stripHtml(text: string): string {
+  return text.replace(/<[^>]+>/g, '')
+}
+
+function stripInlineMarkdown(text: string): string {
+  let plain = stripHtml(text)
+  plain = plain.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+  plain = plain.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  plain = plain.replace(/\*\*([^*]+)\*\*/g, '$1')
+  plain = plain.replace(/__([^_]+)__/g, '$1')
+  plain = plain.replace(/~~([^~]+)~~/g, '$1')
+  plain = plain.replace(/`([^`]+)`/g, '$1')
+  plain = plain.replace(/\*([^*]+)\*/g, '$1')
+  plain = plain.replace(/_([^_]+)_/g, '$1')
+  return plain.trim()
+}
+
+function stripBlockPrefix(line: string): string {
+  const trimmed = line.trim()
+  const task = trimmed.match(/^[-*+]\s+\[[ xX]\]\s+(.*)$/)
+  if (task) return task[1]
+  const bullet = trimmed.match(/^[-*+]\s+(.*)$/)
+  if (bullet) return bullet[1]
+  const ordered = trimmed.match(/^\d+\.\s+(.*)$/)
+  if (ordered) return ordered[1]
+  const quote = trimmed.match(/^>\s?(.*)$/)
+  if (quote) return quote[1]
+  return trimmed
+}
+
+function plainLineText(line: string): string {
+  return stripInlineMarkdown(stripBlockPrefix(line))
+}
+
+function truncateTitle(text: string): string {
+  if (text.length > 20) {
+    return `${text.slice(0, 20)}…`
+  }
+  return text
+}
+
+function* iterateLines(markdown: string): Generator<string> {
+  const normalized = normalizeMarkdownForTitle(markdown)
   let pos = 0
-  while (pos < markdown.length) {
-    const chunk = readLine(markdown, pos)
-    if (!chunk) {
-      break
-    }
-    const h1 = chunk.line.match(/^#\s+(.+)$/)
+  while (pos < normalized.length) {
+    const chunk = readLine(normalized, pos)
+    if (!chunk) break
+    pos = chunk.next
+    yield chunk.line
+  }
+}
+
+export function deriveTitle(markdown: string): string {
+  for (const line of iterateLines(markdown)) {
+    const h1 = line.match(/^#\s+(.+)$/)
     if (h1) {
-      const heading = h1[1].trim()
+      const heading = plainLineText(h1[1])
       if (heading) {
         return heading
       }
     }
-    pos = chunk.next
   }
 
-  pos = 0
-  while (pos < markdown.length) {
-    const chunk = readLine(markdown, pos)
-    if (!chunk) {
-      break
+  for (const line of iterateLines(markdown)) {
+    if (isAtxHeading(line)) continue
+    const plain = plainLineText(line)
+    if (plain) {
+      return truncateTitle(plain)
     }
-    const trimmed = chunk.line.trim()
-    if (trimmed && !isAtxHeading(chunk.line)) {
-      if (trimmed.length > 20) {
-        return `${trimmed.slice(0, 20)}…`
-      }
-      return trimmed
-    }
-    pos = chunk.next
   }
 
   return UI_ZH.window.untitled

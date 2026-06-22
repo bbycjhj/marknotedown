@@ -3,7 +3,7 @@ import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { dispatchNoteMenuAction, listenWindowMenuAction } from '@/lib/menu-action'
 import StickyTitleBar from '@/components/sticky/StickyTitleBar.vue'
-import LiveMarkdownEditor from '@/components/sticky/LiveMarkdownEditor.vue'
+import MilkdownEditor from '@/components/sticky/MilkdownEditor.vue'
 import { useNoteWindow } from '@/composables/useNoteWindow'
 import { useNoteTitle } from '@/composables/useNoteTitle'
 import { useWindowPin } from '@/composables/useWindowPin'
@@ -12,13 +12,14 @@ import { useNoteColor } from '@/composables/useNoteColor'
 import { deleteNote } from '@/lib/tauri/notes'
 import { isAppExiting } from '@/lib/tauri/windows'
 import { debounce } from '@/lib/debounce'
+import { deriveTitle } from '@/lib/note-title'
 import { UI_ZH } from '@/constants/ui-zh'
 
 const props = defineProps<{
   noteId: string
 }>()
 
-const editorRef = ref<InstanceType<typeof LiveMarkdownEditor> | null>(null)
+const editorRef = ref<InstanceType<typeof MilkdownEditor> | null>(null)
 
 function readEditorContent(): string {
   return editorRef.value?.getContent() ?? content.value
@@ -48,7 +49,6 @@ const debouncedSetTitle = debounce(async (t: string) => {
 watch(title, (t) => debouncedSetTitle(t), { immediate: true })
 
 const showCloseConfirm = ref(false)
-const sourceMode = ref(false)
 
 let closing = false
 let unlistenClose: (() => void) | null = null
@@ -57,7 +57,7 @@ let confirmResolver: ((confirmed: boolean) => void) | null = null
 
 function isEmptyNote(): boolean {
   const body = editorRef.value?.getContent() ?? content.value
-  return body.trim().length === 0
+  return deriveTitle(body) === UI_ZH.window.untitled
 }
 
 function askCloseConfirm(): Promise<boolean> {
@@ -106,17 +106,24 @@ async function requestClose(deleteFile: boolean) {
 }
 
 function onCloseShortcut(event: KeyboardEvent) {
-  const key = event.key.toLowerCase()
-  if (key !== 'w' || !(event.metaKey || event.ctrlKey)) return
+  if (event.code !== 'KeyW' || !(event.metaKey || event.ctrlKey) || event.altKey) return
   event.preventDefault()
-  event.stopPropagation()
+  event.stopImmediatePropagation()
   void requestClose(true)
 }
 
-onMounted(async () => {
-  await load()
-  syncTitle()
+function bindCloseHandlers() {
   window.addEventListener('keydown', onCloseShortcut, { capture: true })
+  document.addEventListener('keydown', onCloseShortcut, { capture: true })
+}
+
+function unbindCloseHandlers() {
+  window.removeEventListener('keydown', onCloseShortcut, { capture: true })
+  document.removeEventListener('keydown', onCloseShortcut, { capture: true })
+}
+
+onMounted(async () => {
+  bindCloseHandlers()
   unlistenMenu = await listenWindowMenuAction<string>((payload) => {
     dispatchNoteMenuAction(payload, {
       onClose: () => void requestClose(true),
@@ -136,10 +143,13 @@ onMounted(async () => {
 
     await requestClose(!exiting)
   })
+
+  await load()
+  syncTitle()
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('keydown', onCloseShortcut, { capture: true })
+  unbindCloseHandlers()
   unlistenMenu?.()
   unlistenClose?.()
   resolveCloseConfirm(false)
@@ -151,7 +161,6 @@ onBeforeUnmount(() => {
     <StickyTitleBar
       :title="title"
       :pinned="pinned"
-      :source-mode="sourceMode"
       :color-id="colorId"
       @update:color-id="setColor"
       @toggle-pin="togglePin"
@@ -159,12 +168,11 @@ onBeforeUnmount(() => {
     />
     <div v-if="loading" class="note-sticky__status">{{ UI_ZH.common.loading }}</div>
     <p v-else-if="error" class="note-sticky__error">{{ error }}</p>
-    <LiveMarkdownEditor
+    <MilkdownEditor
       v-else
       ref="editorRef"
       :content="content"
       @input="handleContentInput"
-      @source-mode-change="sourceMode = $event"
     />
 
     <div

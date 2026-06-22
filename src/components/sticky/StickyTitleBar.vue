@@ -6,7 +6,6 @@ import StickyColorPicker from '@/components/sticky/StickyColorPicker.vue'
 defineProps<{
   title: string
   pinned: boolean
-  sourceMode?: boolean
   colorId: StickyColorId
 }>()
 
@@ -21,7 +20,6 @@ const emit = defineEmits<{
   <header class="sticky-title-bar">
     <div class="sticky-title-bar__drag" data-tauri-drag-region>
       <span class="sticky-title-bar__title">{{ title }}</span>
-      <span v-if="sourceMode" class="sticky-title-bar__mode">{{ UI_ZH.editor.sourceMode }}</span>
     </div>
     <StickyColorPicker
       :model-value="colorId"
@@ -79,6 +77,11 @@ const emit = defineEmits<{
   app-region: drag;
 }
 
+/* Child nodes block Tauri/WKWebView drag hit-testing without this. */
+.sticky-title-bar__drag > * {
+  pointer-events: none;
+}
+
 .sticky-title-bar__title {
   flex: 1;
   min-width: 0;
@@ -88,15 +91,6 @@ const emit = defineEmits<{
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--sticky-text);
-}
-
-.sticky-title-bar__mode {
-  flex-shrink: 0;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--sticky-text);
-  opacity: 0.55;
 }
 
 .sticky-title-bar__pin,

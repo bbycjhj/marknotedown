@@ -55,7 +55,7 @@ Pin logic lives in composable **`useWindowPin`** — calls `getCurrentWindow().s
 `NoteSticky.vue` composes:
 
 1. `StickyTitleBar`
-2. **`LiveMarkdownEditor`** — single-pane Typora-style live preview (no split columns)
+2. **`MilkdownEditor`** — single-pane WYSIWYG (Milkdown Crepe)
 
 Do **not** use side-by-side `NoteEditor` + `NotePreview` for MVP.
 

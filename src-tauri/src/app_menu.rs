@@ -3,7 +3,7 @@ use tauri::{
         AboutMetadata, MenuBuilder, MenuItemBuilder, SubmenuBuilder, HELP_SUBMENU_ID,
         WINDOW_SUBMENU_ID,
     },
-    App, AppHandle, Emitter, Manager,
+    App, AppHandle, Emitter,
 };
 
 use crate::app_state;
@@ -230,6 +230,28 @@ pub fn setup(app: &App) -> Result<(), Box<dyn std::error::Error>> {
 }
 
 pub fn handle_menu_event(app: &AppHandle, id: &str) {
+    // Menu accelerators steal webview focus on macOS — emit note actions synchronously.
+    if id.starts_with("fmt_") || id.starts_with("para_") {
+        if let Err(e) = emit_to_focused_window(app, id) {
+            eprintln!("menu action {id} failed: {e}");
+        }
+        return;
+    }
+
+    if id == "close_note" {
+        if let Err(e) = emit_to_focused_window(app, ACTION_CLOSE_NOTE) {
+            eprintln!("menu action {id} failed: {e}");
+        }
+        return;
+    }
+
+    if id == "toggle_pin" {
+        if let Err(e) = emit_to_focused_window(app, ACTION_TOGGLE_PIN) {
+            eprintln!("menu action {id} failed: {e}");
+        }
+        return;
+    }
+
     let app = app.clone();
     let id = id.to_string();
     tauri::async_runtime::spawn(async move {
@@ -246,14 +268,9 @@ async fn dispatch_menu_action(
     match id {
         "new_note" => create_note_from_tray(app).await?,
         "settings" => open_settings_window(app).await?,
-        "close_note" => emit_to_focused_window(app, ACTION_CLOSE_NOTE)?,
-        "toggle_pin" => emit_to_focused_window(app, ACTION_TOGGLE_PIN)?,
         "quit" => {
             app_state::set_app_exiting(app);
             app.exit(0);
-        }
-        id if id.starts_with("fmt_") || id.starts_with("para_") => {
-            emit_to_focused_window(app, id)?
         }
         _ => {}
     }
@@ -261,12 +278,7 @@ async fn dispatch_menu_action(
 }
 
 fn emit_to_focused_window(app: &AppHandle, action: &str) -> Result<(), Box<dyn std::error::Error>> {
-    let focused = app
-        .webview_windows()
-        .into_values()
-        .find(|window| window.is_focused().unwrap_or(false));
-
-    let Some(window) = focused else {
+    let Some(window) = crate::app_state::resolve_menu_target_window(app) else {
         return Ok(());
     };
 
