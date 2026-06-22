@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Build, test, and manual verification bar"}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "Verify rendering approach matches updated spec after migration"}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "Verify editor component contract and menu command docs updated"}
+{"file": ".trellis/spec/backend/tauri-commands.md", "reason": "No change to note persistence; cross-layer save flow check"}

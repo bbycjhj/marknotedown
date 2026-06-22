@@ -1,0 +1,8 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend entry; editor lives under src/components/sticky"}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "Current CM editor contract to replace; must read before migration"}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "Rendering pipeline changes from CM decorations to Milkdown"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "SFC patterns for new MilkdownEditor.vue"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "useNoteWindow getContent/save flow must stay composable-based"}
+{"file": ".trellis/spec/frontend/timing.md", "reason": "Debounce save 400ms and title 300ms unchanged"}
+{"file": ".trellis/spec/frontend/visual-theme.md", "reason": "Sticky yellow theme adaptation for Crepe CSS"}
+{"file": ".trellis/spec/guides/project-overview.md", "reason": "Product UX model and storage format constraints"}
