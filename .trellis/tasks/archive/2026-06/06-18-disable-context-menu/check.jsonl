@@ -1,0 +1,2 @@
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Verify build and type-check after frontend change"}
+{"file": ".trellis/spec/frontend/toolchain.md", "reason": "Confirm dev vs release build commands for manual verification"}

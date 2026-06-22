@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/frontend/index.md", "reason": "Entry point for frontend conventions; context-menu policy hooks in main.ts"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Place new lib module under src/lib/ per project layout"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Keep App.vue thin; startup policy belongs in lib or main.ts"}
+{"file": ".trellis/spec/frontend/toolchain.md", "reason": "Vite dev vs prod build flags (import.meta.env) for conditional behavior"}
