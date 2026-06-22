@@ -210,3 +210,37 @@ Added native format/paragraph menus with window-scoped menu-action dispatch, mar
 ### Next Steps
 
 - None - task complete
+
+
+## Session 7: Milkdown 编辑器迁移与右键菜单
+
+**Date**: 2026-06-22
+**Task**: Milkdown 编辑器迁移与右键菜单
+**Branch**: `dev`
+
+### Summary
+
+将便签编辑器从自研 CM live preview 迁移至 Milkdown Crepe，完成菜单桥接、主题色适配、标题派生、滚动与 Cmd+W 修复；release 构建禁用 WebView 默认右键菜单；更新前端 spec 并归档两项任务。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `35e072a` | (see git log) |
+| `494beff` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
