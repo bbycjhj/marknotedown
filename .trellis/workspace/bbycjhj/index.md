@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 7
-- **Last Active**: 2026-06-22
+- **Total Sessions**: 8
+- **Last Active**: 2026-06-25
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~246 | Active |
+| `journal-1.md` | ~280 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 8 | 2026-06-25 | 列表 marker 对齐治理 | `79338e1`, `2984a71` | `dev` |
 | 7 | 2026-06-22 | Milkdown 编辑器迁移与右键菜单 | `35e072a`, `494beff` | `dev` |
 | 6 | 2026-06-18 | 内存与 CPU 性能优化 | `f9a4808`, `6a74837`, `c39193d`, `03462ac`, `b697af1` | `dev` |
 | 5 | 2026-06-18 | 便签六种预设颜色切换 | `c49569c` | `dev` |

@@ -244,3 +244,37 @@ Added native format/paragraph menus with window-scoped menu-action dispatch, mar
 ### Next Steps
 
 - None - task complete
+
+
+## Session 8: 列表 marker 对齐治理
+
+**Date**: 2026-06-25
+**Task**: 列表 marker 对齐治理
+**Branch**: `dev`
+
+### Summary
+
+完成可配置排版系统后的列表对齐治理：将 marker 间距/缩进/偏移收敛为 token 化 CSS 变量，并通过 type-check 与测试验证。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `79338e1` | (see git log) |
+| `2984a71` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
