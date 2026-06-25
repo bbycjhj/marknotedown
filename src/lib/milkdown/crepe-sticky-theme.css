@@ -5,6 +5,15 @@
 .milkdown-surface .milkdown {
   min-height: 100%;
   height: auto;
+  --sticky-list-marker-gap: calc(var(--sticky-editor-font-size) * 0.16);
+  --sticky-list-marker-min-width: 2ch;
+  --sticky-list-marker-shift-ordered: calc(
+    (var(--sticky-editor-line-height) - 1) * var(--sticky-editor-font-size) * 0.42
+  );
+  --sticky-list-marker-shift-bullet: calc(
+    (var(--sticky-editor-line-height) - 1) * var(--sticky-editor-font-size) * 0.2
+  );
+  --sticky-list-indent: calc(var(--sticky-editor-font-size) * 1.08);
   --crepe-font-default: var(--sticky-editor-font-family);
   --crepe-font-title: var(--sticky-editor-font-family);
   --crepe-color-background: transparent;
@@ -99,7 +108,7 @@
 }
 
 .milkdown-surface .milkdown .milkdown-list-item-block li {
-  gap: calc(var(--sticky-editor-font-size) * 0.18);
+  gap: var(--sticky-list-marker-gap);
 }
 
 /* ProseMirror content mounts under .children > .content-dom, not direct child <p>. */
@@ -116,23 +125,26 @@
 .milkdown-surface .milkdown .milkdown-list-item-block .children .content-dom > ol {
   margin-top: calc(var(--sticky-editor-paragraph-spacing) * 0.35);
   margin-bottom: 0;
-  padding-left: calc(var(--sticky-editor-font-size) * 1.15);
+  padding-left: var(--sticky-list-indent);
 }
 
 .milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper {
   flex: 0 0 auto;
   box-sizing: border-box;
   width: auto;
-  min-width: 2.1ch;
+  min-width: var(--sticky-list-marker-min-width);
   height: auto;
   padding: 0;
-  display: block;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .label,
 .milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon {
-  display: inline-block;
-  width: 100%;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  width: auto;
   height: auto;
   min-height: 0;
   padding: 0;
@@ -145,13 +157,13 @@
 }
 
 .milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon.label.ordered {
-  padding-top: calc((var(--sticky-editor-line-height) - 1) * var(--sticky-editor-font-size) / 2);
+  transform: translateY(var(--sticky-list-marker-shift-ordered));
 }
 
 .milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon.label.bullet,
 .milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon.label.checked,
 .milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon.label.unchecked {
-  padding-top: calc((var(--sticky-editor-line-height) - 1) * var(--sticky-editor-font-size) / 5);
+  transform: translateY(var(--sticky-list-marker-shift-bullet));
 }
 
 .milkdown-surface .milkdown .ProseMirror p.is-editor-empty:first-child::before {
