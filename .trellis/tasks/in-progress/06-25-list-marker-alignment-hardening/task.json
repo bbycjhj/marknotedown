@@ -1,0 +1,30 @@
+{
+  "id": "list-marker-alignment-hardening",
+  "name": "list-marker-alignment-hardening",
+  "title": "列表 marker 对齐治理（避免样式重造轮子）",
+  "description": "将列表序号/圆点对齐问题收敛到稳定策略，优先复用 Milkdown 组件能力，减少依赖脆弱 CSS 魔法值。",
+  "status": "in_progress",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P1",
+  "creator": "bbycjhj",
+  "assignee": "bbycjhj",
+  "createdAt": "2026-06-25",
+  "completedAt": null,
+  "branch": "dev",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "sticky-typography-settings",
+  "relatedFiles": [
+    "src/lib/milkdown/crepe-sticky-theme.css",
+    "src/lib/milkdown/crepe-config.ts",
+    "src/components/sticky/MilkdownEditorSurface.vue"
+  ],
+  "notes": "",
+  "meta": {}
+}
