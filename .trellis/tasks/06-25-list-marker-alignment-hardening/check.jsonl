@@ -1,0 +1,5 @@
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Quality gate baseline for frontend changes and verification checklist."}
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "Verifies editor behavior and contract compliance after list alignment changes."}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "Checks settings/render behavior consistency after style adjustments."}
+{"file": ".trellis/spec/frontend/visual-theme.md", "reason": "Ensures typography token usage remains aligned with design constraints."}
+{"file": ".trellis/tasks/06-25-list-marker-alignment-hardening/prd.md", "reason": "Task acceptance criteria for marker alignment and spacing stability."}

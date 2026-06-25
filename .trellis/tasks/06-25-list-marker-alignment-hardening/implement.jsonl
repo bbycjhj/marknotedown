@@ -1,0 +1,6 @@
+{"file": ".trellis/spec/frontend/live-markdown-editor.md", "reason": "Defines Milkdown component contract and menu/list handling conventions."}
+{"file": ".trellis/spec/frontend/markdown-rendering.md", "reason": "Defines rendering behavior and settings interactions for editor typography."}
+{"file": ".trellis/spec/frontend/visual-theme.md", "reason": "Defines sticky visual/typography token philosophy and constraints."}
+{"file": ".trellis/spec/frontend/app-settings.md", "reason": "Defines settings schema and runtime update flow for typography-related options."}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Provides CSS/component conventions for minimal, maintainable overrides."}
+{"file": ".trellis/tasks/06-25-list-marker-alignment-hardening/research/milkdown-list-item-options.md", "reason": "Task-specific research baseline to avoid ad-hoc DOM-coupled tweaks."}
