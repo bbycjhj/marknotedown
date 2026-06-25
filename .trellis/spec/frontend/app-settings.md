@@ -6,11 +6,15 @@
 
 ## Overview
 
-App-wide settings stored on disk, edited via a **设置** entry point. Markdown-it optional plugins (**task lists**, **typographer**) are **registered only when enabled** in settings.
+App-wide settings stored on disk, edited via a **设置** entry point.
+Current settings cover:
+
+- Markdown behavior toggles (`taskLists`, `typographer`)
+- Sticky editor typography (`preset` + advanced size/spacing/font knobs)
 
 ---
 
-## Settings Schema (MVP)
+## Settings Schema
 
 File: `{app_data_dir}/settings.json`
 
@@ -18,15 +22,29 @@ File: `{app_data_dir}/settings.json`
 {
   "markdown": {
     "taskLists": true,
-    "typographer": true
+    "typographer": true,
+    "typography": {
+      "preset": "balanced",
+      "fontFamily": "\"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": 15,
+      "lineHeight": 1.6,
+      "h1Scale": 1.4,
+      "h2Scale": 1.25,
+      "h3Scale": 1.1,
+      "headingWeight": 600,
+      "paragraphSpacing": 0.4,
+      "headingSpacing": 0.6,
+      "editorPadding": 12
+    }
   }
 }
 ```
 
 | Key | Type | Default | Effect |
 |-----|------|---------|------|
-| `markdown.taskLists` | boolean | `true` | Enable `markdown-it-task-lists` |
-| `markdown.typographer` | boolean | `true` | Enable `markdown-it-typographer` |
+| `markdown.taskLists` | boolean | `true` | Enable GFM task list behavior in Crepe |
+| `markdown.typographer` | boolean | `true` | Reserved for future export/print pipeline |
+| `markdown.typography` | object | see JSON above | Controls editor font/size/spacing via CSS variables |
 
 Defaults match user choice (2 + 3) — both on initially; user can disable either.
 
@@ -57,49 +75,28 @@ Controls (Chinese labels per [Localization](./localization.md)):
 |---------|--------|
 | `markdown.taskLists` | 任务列表（`- [ ]` 复选框） |
 | `markdown.typographer` | 排版增强（智能引号、省略号等） |
+| `markdown.typography.preset` | 便签排版预设（紧凑/均衡/宽松） |
+| `markdown.typography.*` | 高级排版微调（字号/行高/标题倍率/间距等） |
 
 Save on toggle (immediate persist) or「保存」button — prefer **immediate save on toggle** for MVP.
 
-### Applying plugin changes
+### Applying settings changes
 
 When settings change:
 
 1. Persist via `save_settings`
-2. Rebuild or reconfigure markdown-it instance in `src/lib/markdown/index.ts`
-3. **`emit` event** `settings-changed` — all open note windows `listen` and refresh preview
-
-Pattern:
-
-```typescript
-// lib/markdown/index.ts
-export function createMarkdownIt(options: MarkdownSettings): MarkdownIt {
-  const md = new MarkdownIt({ html: false, linkify: true, breaks: true })
-  if (options.taskLists) md.use(taskLists)
-  if (options.typographer) md.use(typographer)
-  return md
-}
-```
-
-Do not use a static singleton if plugins can change — use `ref`/`computed` factory or recreate on settings update.
+2. `save_settings` emits **`settings-changed`** to all open windows
+3. Window listeners apply changes:
+   - `taskLists`: remount editor surface (existing behavior)
+   - `typography`: update CSS variables live (no remount)
 
 Composable: **`useAppSettings()`** — load on mount, expose toggles, call save.
 
 ---
 
-## Dependencies (pnpm)
-
-```bash
-pnpm add markdown-it-task-lists markdown-it-typographer
-pnpm add -D @types/markdown-it
-```
-
-Register types if needed for plugin imports.
-
----
-
 ## Anti-Patterns
 
-- Hardcode plugins always on — must respect settings
+- Hardcode typography constants in multiple files — use settings + shared mapping helper
 - Store settings only in memory — persist to `settings.json`
 - Per-note plugin prefs in MVP — app-global only
 

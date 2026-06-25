@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { onMounted, onBeforeUnmount, ref, watch, computed } from 'vue'
+import { listen, type UnlistenFn } from '@tauri-apps/api/event'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { dispatchNoteMenuAction, listenWindowMenuAction } from '@/lib/menu-action'
 import StickyTitleBar from '@/components/sticky/StickyTitleBar.vue'
@@ -13,7 +14,10 @@ import { deleteNote } from '@/lib/tauri/notes'
 import { isAppExiting } from '@/lib/tauri/windows'
 import { debounce } from '@/lib/debounce'
 import { deriveTitle } from '@/lib/note-title'
+import { stickyTypographyStyle } from '@/constants/sticky-typography'
 import { UI_ZH } from '@/constants/ui-zh'
+import { DEFAULT_SETTINGS, type AppSettings } from '@/types/settings'
+import { getSettings } from '@/lib/tauri/settings'
 
 const props = defineProps<{
   noteId: string
@@ -37,6 +41,10 @@ function handleContentInput() {
 }
 const { pinned, togglePin } = useWindowPin(props.noteId)
 const { colorId, colorStyle, setColor } = useNoteColor(props.noteId)
+const typographyStyle = ref<Record<string, string>>(
+  stickyTypographyStyle(DEFAULT_SETTINGS.markdown.typography),
+)
+const noteStyle = computed(() => ({ ...colorStyle.value, ...typographyStyle.value }))
 useWindowGeometry(props.noteId, pinned)
 const debouncedSetTitle = debounce(async (t: string) => {
   try {
@@ -53,7 +61,12 @@ const showCloseConfirm = ref(false)
 let closing = false
 let unlistenClose: (() => void) | null = null
 let unlistenMenu: (() => void) | null = null
+let unlistenSettings: UnlistenFn | null = null
 let confirmResolver: ((confirmed: boolean) => void) | null = null
+
+function applyTypographySettings(settings: AppSettings) {
+  typographyStyle.value = stickyTypographyStyle(settings.markdown.typography)
+}
 
 function isEmptyNote(): boolean {
   const body = editorRef.value?.getContent() ?? content.value
@@ -124,6 +137,14 @@ function unbindCloseHandlers() {
 
 onMounted(async () => {
   bindCloseHandlers()
+  try {
+    applyTypographySettings(await getSettings())
+  } catch {
+    // keep defaults when settings are temporarily unavailable
+  }
+  unlistenSettings = await listen<AppSettings>('settings-changed', (event) => {
+    applyTypographySettings(event.payload)
+  })
   unlistenMenu = await listenWindowMenuAction<string>((payload) => {
     dispatchNoteMenuAction(payload, {
       onClose: () => void requestClose(true),
@@ -150,6 +171,7 @@ onMounted(async () => {
 
 onBeforeUnmount(() => {
   unbindCloseHandlers()
+  unlistenSettings?.()
   unlistenMenu?.()
   unlistenClose?.()
   resolveCloseConfirm(false)
@@ -157,7 +179,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="note-sticky" :style="colorStyle">
+  <div class="note-sticky" :style="noteStyle">
     <StickyTitleBar
       :title="title"
       :pinned="pinned"

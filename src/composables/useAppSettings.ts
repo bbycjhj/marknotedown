@@ -1,6 +1,12 @@
 import { ref, onMounted } from 'vue'
 import { getSettings, saveSettings } from '@/lib/tauri/settings'
-import { DEFAULT_SETTINGS, type AppSettings } from '@/types/settings'
+import {
+  DEFAULT_SETTINGS,
+  type AppSettings,
+  type TypographyPreset,
+  type TypographySettings,
+} from '@/types/settings'
+import { typographyFromPreset } from '@/constants/sticky-typography'
 
 export function useAppSettings() {
   const settings = ref<AppSettings>({ ...DEFAULT_SETTINGS })
@@ -20,6 +26,7 @@ export function useAppSettings() {
     key: keyof AppSettings['markdown'],
     value: boolean,
   ) {
+    if (key === 'typography') return
     settings.value = {
       ...settings.value,
       markdown: {
@@ -27,6 +34,49 @@ export function useAppSettings() {
         [key]: value,
       },
     }
+    await persist()
+  }
+
+  async function updateTypography<K extends keyof TypographySettings>(
+    key: K,
+    value: TypographySettings[K],
+  ) {
+    settings.value = {
+      ...settings.value,
+      markdown: {
+        ...settings.value.markdown,
+        typography: {
+          ...settings.value.markdown.typography,
+          [key]: value,
+        },
+      },
+    }
+    await persist()
+  }
+
+  async function applyTypographyPreset(preset: TypographyPreset) {
+    settings.value = {
+      ...settings.value,
+      markdown: {
+        ...settings.value.markdown,
+        typography: typographyFromPreset(preset),
+      },
+    }
+    await persist()
+  }
+
+  async function resetTypography() {
+    settings.value = {
+      ...settings.value,
+      markdown: {
+        ...settings.value.markdown,
+        typography: { ...DEFAULT_SETTINGS.markdown.typography },
+      },
+    }
+    await persist()
+  }
+
+  async function persist() {
     await saveSettings(settings.value)
     saved.value = true
     setTimeout(() => {
@@ -36,5 +86,13 @@ export function useAppSettings() {
 
   onMounted(load)
 
-  return { settings, loading, saved, updateMarkdown }
+  return {
+    settings,
+    loading,
+    saved,
+    updateMarkdown,
+    updateTypography,
+    applyTypographyPreset,
+    resetTypography,
+  }
 }

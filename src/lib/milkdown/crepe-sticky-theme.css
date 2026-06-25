@@ -5,6 +5,8 @@
 .milkdown-surface .milkdown {
   min-height: 100%;
   height: auto;
+  --crepe-font-default: var(--sticky-editor-font-family);
+  --crepe-font-title: var(--sticky-editor-font-family);
   --crepe-color-background: transparent;
   --crepe-color-on-background: var(--sticky-text);
   --crepe-color-surface: color-mix(in srgb, var(--sticky-chrome-bg) 70%, var(--sticky-bg));
@@ -25,12 +27,131 @@
 .milkdown-surface .milkdown .ProseMirror {
   min-height: 100%;
   height: auto;
-  padding: 12px !important;
+  padding: var(--sticky-editor-padding) !important;
   outline: none;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: var(--sticky-editor-font-size);
+  line-height: var(--sticky-editor-line-height);
   color: var(--sticky-text);
   background: transparent;
+}
+
+.milkdown-surface .milkdown .ProseMirror p {
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  margin: var(--sticky-editor-paragraph-spacing) 0;
+}
+
+.milkdown-surface .milkdown .ProseMirror h1,
+.milkdown-surface .milkdown .ProseMirror h2,
+.milkdown-surface .milkdown .ProseMirror h3 {
+  font-family: var(--sticky-editor-font-family);
+  font-weight: var(--sticky-editor-heading-weight);
+  line-height: 1.32;
+  padding: 0;
+  margin-top: var(--sticky-editor-heading-spacing);
+  margin-bottom: calc(var(--sticky-editor-heading-spacing) * 0.5);
+}
+
+.milkdown-surface .milkdown .ProseMirror h1 {
+  font-size: var(--sticky-editor-h1-size);
+}
+
+.milkdown-surface .milkdown .ProseMirror h2 {
+  font-size: var(--sticky-editor-h2-size);
+}
+
+.milkdown-surface .milkdown .ProseMirror h3 {
+  font-size: var(--sticky-editor-h3-size);
+}
+
+.milkdown-surface .milkdown .ProseMirror h4,
+.milkdown-surface .milkdown .ProseMirror h5,
+.milkdown-surface .milkdown .ProseMirror h6 {
+  font-family: var(--sticky-editor-font-family);
+  font-weight: var(--sticky-editor-heading-weight);
+  line-height: 1.35;
+  padding: 0;
+  margin-top: calc(var(--sticky-editor-heading-spacing) * 0.9);
+  margin-bottom: calc(var(--sticky-editor-heading-spacing) * 0.45);
+}
+
+.milkdown-surface .milkdown .ProseMirror h4 {
+  font-size: calc(var(--sticky-editor-font-size) * 1.02);
+}
+
+.milkdown-surface .milkdown .ProseMirror h5 {
+  font-size: calc(var(--sticky-editor-font-size) * 0.96);
+}
+
+.milkdown-surface .milkdown .ProseMirror h6 {
+  font-size: calc(var(--sticky-editor-font-size) * 0.92);
+}
+
+.milkdown-surface .milkdown .ProseMirror ul,
+.milkdown-surface .milkdown .ProseMirror ol {
+  margin: var(--sticky-editor-paragraph-spacing) 0;
+}
+
+.milkdown-surface .milkdown .milkdown-list-item-block > .list-item {
+  align-items: flex-start;
+  margin: calc(var(--sticky-editor-paragraph-spacing) * 0.55) 0;
+}
+
+.milkdown-surface .milkdown .milkdown-list-item-block li {
+  gap: calc(var(--sticky-editor-font-size) * 0.18);
+}
+
+/* ProseMirror content mounts under .children > .content-dom, not direct child <p>. */
+.milkdown-surface .milkdown .milkdown-list-item-block .children p {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+  line-height: inherit;
+}
+
+.milkdown-surface .milkdown .milkdown-list-item-block .children > ul,
+.milkdown-surface .milkdown .milkdown-list-item-block .children > ol,
+.milkdown-surface .milkdown .milkdown-list-item-block .children .content-dom > ul,
+.milkdown-surface .milkdown .milkdown-list-item-block .children .content-dom > ol {
+  margin-top: calc(var(--sticky-editor-paragraph-spacing) * 0.35);
+  margin-bottom: 0;
+  padding-left: calc(var(--sticky-editor-font-size) * 1.15);
+}
+
+.milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 2.1ch;
+  height: auto;
+  padding: 0;
+  display: block;
+}
+
+.milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .label,
+.milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon {
+  display: inline-block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: inherit;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  vertical-align: top;
+}
+
+.milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon.label.ordered {
+  padding-top: calc((var(--sticky-editor-line-height) - 1) * var(--sticky-editor-font-size) / 2);
+}
+
+.milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon.label.bullet,
+.milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon.label.checked,
+.milkdown-surface .milkdown .milkdown-list-item-block li .label-wrapper .milkdown-icon.label.unchecked {
+  padding-top: calc((var(--sticky-editor-line-height) - 1) * var(--sticky-editor-font-size) / 5);
 }
 
 .milkdown-surface .milkdown .ProseMirror p.is-editor-empty:first-child::before {
@@ -40,6 +161,8 @@
 .milkdown-surface .milkdown .ProseMirror blockquote {
   border-left-color: color-mix(in srgb, var(--sticky-text) 20%, transparent);
   color: color-mix(in srgb, var(--sticky-text) 80%, transparent);
+  margin: var(--sticky-editor-paragraph-spacing) 0;
+  padding-left: calc(var(--sticky-editor-font-size) * 1.8);
 }
 
 .milkdown-surface .milkdown .ProseMirror a {
@@ -48,6 +171,10 @@
 
 .milkdown-surface .milkdown .ProseMirror code {
   background: color-mix(in srgb, var(--sticky-text) 8%, transparent);
+}
+
+.milkdown-surface .milkdown .ProseMirror pre {
+  margin: var(--sticky-editor-paragraph-spacing) 0;
 }
 
 .milkdown-surface .milkdown .milkdown-code-block {

@@ -102,7 +102,7 @@ pub async fn open_settings_window(app: &AppHandle) -> Result<(), WindowError> {
 
     let window = WebviewWindowBuilder::new(app, SETTINGS_WINDOW_LABEL, app_index_url())
         .title("设置")
-        .inner_size(400.0, 280.0)
+        .inner_size(520.0, 680.0)
         .resizable(false)
         .decorations(true)
         .center()

@@ -13,6 +13,7 @@
 | Typographer in editor | **Off** — settings toggle kept for future export |
 | Source mode Cmd+/ | **Deferred** — removed with CM stack; revisit Dual mode post-MVP |
 | Task lists | GFM via Crepe; `taskLists` setting remounts editor |
+| Typography settings | Applied via CSS variables in note window; live update without remount |
 
 ---
 

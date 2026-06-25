@@ -56,6 +56,21 @@ Preview typography inside editor should use same **font-size** and **line-height
 
 Recommended font: system UI stack or `"PingFang SC", "Microsoft YaHei", sans-serif` for Chinese; monospace optional for code blocks only in rendered layer.
 
+### Typography tokens
+
+Editor typography is driven by CSS variables from `sticky-theme.css`:
+
+- `--sticky-editor-font-family`
+- `--sticky-editor-font-size`
+- `--sticky-editor-line-height`
+- `--sticky-editor-h1-size` / `--sticky-editor-h2-size` / `--sticky-editor-h3-size`
+- `--sticky-editor-heading-weight`
+- `--sticky-editor-paragraph-spacing`
+- `--sticky-editor-heading-spacing`
+- `--sticky-editor-padding`
+
+These tokens are consumed in `src/lib/milkdown/crepe-sticky-theme.css` and can be updated at runtime from app settings.
+
 ---
 
 ## Dark mode

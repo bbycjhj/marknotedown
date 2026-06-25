@@ -5,6 +5,16 @@
   --sticky-pin-active: #f9a825;
   --sticky-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   --sticky-radius: 8px;
+  --sticky-editor-font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --sticky-editor-font-size: 15px;
+  --sticky-editor-line-height: 1.6;
+  --sticky-editor-h1-size: 1.4em;
+  --sticky-editor-h2-size: 1.25em;
+  --sticky-editor-h3-size: 1.1em;
+  --sticky-editor-heading-weight: 600;
+  --sticky-editor-paragraph-spacing: 0.4em;
+  --sticky-editor-heading-spacing: 0.6em;
+  --sticky-editor-padding: 12px;
 }
 
 *,

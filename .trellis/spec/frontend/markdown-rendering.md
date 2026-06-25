@@ -29,8 +29,12 @@ MilkdownEditorSurface (Crepe)
 | `taskLists: true` | GFM task lists; menu `para_task` wraps as checkbox list |
 | `taskLists: false` | `para_task` degrades to bullet list |
 | `typographer` | No editor effect (reserved) |
+| `typography.*` | Live updates editor font/size/spacing via CSS variables |
 
-`settings-changed` → remount `MilkdownEditorSurface` when `taskLists` changes (`:key` increment).
+`settings-changed` behavior:
+
+- `taskLists` → remount `MilkdownEditorSurface` (`:key` increment)
+- `typography.*` → update note-level CSS variables (no remount)
 
 ---
 

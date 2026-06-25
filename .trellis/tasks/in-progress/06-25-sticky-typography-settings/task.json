@@ -1,0 +1,31 @@
+{
+  "id": "sticky-typography-settings",
+  "name": "sticky-typography-settings",
+  "title": "便签排版优化与全局外观自定义",
+  "description": "优化 Milkdown 便签排版默认观感，并在设置页提供全局排版预设与高级微调能力。",
+  "status": "in_progress",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "bbycjhj",
+  "assignee": "bbycjhj",
+  "createdAt": "2026-06-25",
+  "completedAt": null,
+  "branch": "dev",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [
+    "src/components/settings/SettingsWindow.vue",
+    "src/lib/milkdown/crepe-sticky-theme.css",
+    "src/types/settings.ts",
+    "src-tauri/src/models/settings.rs"
+  ],
+  "notes": "",
+  "meta": {}
+}
