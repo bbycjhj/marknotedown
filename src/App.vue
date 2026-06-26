@@ -3,17 +3,23 @@ import { ref, onMounted, defineAsyncComponent } from 'vue'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import NoteSticky from '@/components/sticky/NoteSticky.vue'
 import { UI_ZH } from '@/constants/ui-zh'
+import { isTauri } from '@/lib/is-tauri'
 
 const SettingsWindow = defineAsyncComponent(
   () => import('@/components/settings/SettingsWindow.vue'),
 )
+const DevPreviewHost = defineAsyncComponent(
+  () => import('@/dev/DevPreviewHost.vue'),
+)
 
 const SETTINGS_LABEL = 'settings'
+const inTauri = isTauri()
 
 const windowLabel = ref<string | null>(null)
 const isSettings = ref(false)
 
 onMounted(async () => {
+  if (!inTauri) return
   const label = getCurrentWindow().label
   windowLabel.value = label
   isSettings.value = label === SETTINGS_LABEL
@@ -21,7 +27,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <SettingsWindow v-if="isSettings" />
+  <DevPreviewHost v-if="!inTauri" />
+  <SettingsWindow v-else-if="isSettings" />
   <NoteSticky v-else-if="windowLabel" :note-id="windowLabel" />
   <div v-else class="tray-only">
     <p>{{ UI_ZH.empty.trayHint }}</p>
