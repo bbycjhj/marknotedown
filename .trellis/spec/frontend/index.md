@@ -23,7 +23,7 @@
 | [App Settings](./app-settings.md) | settings.json, plugin toggles, settings window |
 | [State Management](./state-management.md) | Composables only — no Pinia (T2) |
 | [Type Safety](./type-safety.md) | TypeScript conventions |
-| [Quality Guidelines](./quality-guidelines.md) | Lint, a11y, testing |
+| [Quality Guidelines](./quality-guidelines.md) | Lint, a11y, testing, Browser MCP previews |
 
 ---
 

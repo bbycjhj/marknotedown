@@ -1,0 +1,31 @@
+---
+description: Verify all frontend UI work via Browser MCP in dev preview pages
+globs: src/**/*
+alwaysApply: false
+---
+
+# Frontend visual debugging (Browser MCP)
+
+All frontend development and fixes in this repo must be **visually verified by the agent** using **Browser MCP** — do not ask the user to eyeball layout/CSS/editor issues.
+
+## Workflow
+
+1. Start dev server if needed: `pnpm dev` (http://localhost:1420).
+2. Open the relevant **browser preview** (not Tauri) via URL query:
+   - Index: `http://localhost:1420/`
+   - Editor typography & lists: `http://localhost:1420/?preview=editor-typography`
+3. Use `browser_snapshot`, `browser_take_screenshot`, and `browser_cdp` (computed styles, bounding boxes, `getBoundingClientRect`) to measure and iterate.
+4. Re-check after CSS/Vue changes (HMR or reload).
+5. Finish with `pnpm run type-check`, `pnpm test`, and `pnpm run build`.
+
+## When no preview exists
+
+Add one under `src/dev/` and register it in `src/dev/preview-registry.ts`. Previews must run **without Tauri** (no `invoke`, no window APIs). Prefer isolating the surface under test (e.g. `MilkdownEditorSurface`) over booting full `NoteSticky`.
+
+## Tauri-only behavior
+
+Use `pnpm run tauri dev` only for native concerns: multi-window, tray, menus, filesystem, window geometry. Pure CSS/DOM/editor rendering belongs in browser previews.
+
+## Acceptance
+
+Do not mark visual frontend work done based on code review alone. Attach evidence from Browser MCP (screenshot or measured values) in the session summary when reporting completion.

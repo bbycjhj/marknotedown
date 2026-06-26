@@ -8,10 +8,22 @@
 
 | Tool | Command | When |
 |------|---------|------|
-| Dev | `pnpm run tauri dev` | Manual testing |
+| Browser dev | `pnpm dev` | **Agent visual debugging** via Browser MCP (`http://localhost:1420/?preview=…`) |
+| Tauri dev | `pnpm run tauri dev` | Native-only: multi-window, tray, menus, FS, geometry |
 | Build | `pnpm run build` | Before task completion |
 | Type-check | `pnpm run type-check` | After TS changes |
 | Lint | `pnpm run lint` | When ESLint configured at scaffold |
+
+### Browser MCP verification (required)
+
+All frontend UI/CSS/editor visual work must be verified by the agent in **browser preview pages**, not by asking the user to eyeball results.
+
+1. Run `pnpm dev`.
+2. Open `http://localhost:1420/` (index) or `?preview=<id>` from `src/dev/preview-registry.ts`.
+3. Use Browser MCP snapshot/screenshot/CDP measurements to validate layout.
+4. Add a new preview under `src/dev/` when no page covers the scenario.
+
+See `.cursor/rules/frontend-browser-debug.mdc`.
 
 ---
 
