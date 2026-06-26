@@ -278,3 +278,38 @@ Added native format/paragraph menus with window-scoped menu-action dispatch, mar
 ### Next Steps
 
 - None - task complete
+
+
+## Session 9: Browser MCP 浏览器预览调试工作流
+
+**Date**: 2026-06-26
+**Task**: Browser MCP 浏览器预览调试工作流
+**Branch**: `dev`
+
+### Summary
+
+固化前端 Browser MCP 视觉验证规范：新增 pnpm dev 预览宿主与 editor-typography 样本页，更新 Cursor rule 与 Trellis spec；Browser MCP 验证通过。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `8b94659` | (see git log) |
+| `d01c023` | (see git log) |
+| `e9a0d43` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
